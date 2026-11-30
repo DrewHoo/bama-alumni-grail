@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-30",
  "target": {
   "graphic": "Straight-set serif ALABAMA (charcoal-heather fill, crimson outline) + circular University of Alabama seal rising behind letters + charcoal ALUMNI ribbon banner below",
   "color": "MUST be a shade of gray. Ash / light heather ideal; charcoal viable. Hard pass on red/crimson, white, cream/ivory, oatmeal, sand/tan, black — color is gated before graphic.",
@@ -34,7 +34,7 @@
    "facebook-marketplace (shipping 500mi + local Alabama pickup)"
   ],
   "blocked": [],
-  "notes": "Facebook Marketplace unblocked 2026-08-30 when Drew signed the Chrome profile into Facebook. FB relevance collapses under sortBy=creation_time_descend — use default (suggested) sort, and sweep local pickup separately from shipping. | 2026-08-31: FB image srcs are unreadable from JS (blocked) — screenshot the results grid instead. Etsy/eBay/Depop/Grailed/Poshmark grids are best eyeballed by injecting a labeled <img> grid into a live marketplace tab (file:// previews render as static snapshots and never load images). | 2026-09-03: Mercari DID render in the in-app Claude Browser this run (item titles live in the card <img alt>, not the anchor text) — the 'real Chrome only' note is no longer absolute. Facebook was the only blocked channel. Verify eBay liveness with the JSON-LD schema.org availability string, NOT innerText phrase matching — eBay's inline scripts contain both 'This listing has ended' and 'Buy It Now' on every page and produce false positives either way. | 2026-09-07: Mercari, Depop, Grailed, Poshmark and Etsy all rendered fine in the in-app Claude Browser; only Facebook was blocked (extension offline). Image-grid eyeballing must render at scrollY 0 in ONE viewport - the in-app pane does not paint below the fold and returns blank screenshots, and computer{action:'zoom'} region-cropping is not supported there, so magnify by rendering a single <img> oversized inside an overflow:hidden div instead. Search-result thumbnails desaturate: etsy:4538672718 read gray in the grid and is maroon at full size. eBay liveness via a cross-origin fetch of the item page + regex on the JSON-LD availability string works and is cheap - seven ids in one call. | 2026-09-10: eBay, Etsy, Poshmark, Mercari, Depop, Grailed and the AlabamaVTG products.json sweep all rendered in the in-app Claude Browser; only Facebook was blocked. Two gotchas re-confirmed: (a) an injected extractor function does NOT survive navigation, so inline the whole extractor in every javascript_tool call rather than stashing it on window; (b) Etsy listing pages cannot be read by cross-origin fetch (returns an ~800-byte stub) - navigate to the listing to check liveness, while eBay JSON-LD availability via cross-origin fetch works fine and checked five ids in one call. eBay 318838769762 went OutOfStock three days after listing, so the correct blank at ~$18 sells inside a week: sweep newest-first more often than twice weekly. | 2026-09-14: FACEBOOK UNBLOCKED for the first time since Aug 30 - the claude-in-chrome extension reported one connected local browser and the Chrome profile was still signed in to Facebook, so shipping (radius=805) and local-pickup (radius=161) both swept clean. Two FB gotchas: (a) a /marketplace/search URL without an explicit radius silently collapses to the profile's home city within 60 mi and returns 'No listings found' even for queries that have hits - always pass radius; (b) the empty-state copy keeps saying 'within 60 miles' even after the radius filter visibly updates, so trust the filter rail, not the message. Also: an Etsy search URL with &order=date_desc can return a hard zero for a query that returns 64 results without it - drop the sort before concluding a term is dead. All ten channels rendered in the in-app Claude Browser except Facebook, which needs real Chrome. | 2026-09-17: eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG and Facebook (both shipping radius=805 and local pickup radius=161) all swept - zero blocked channels for the second run running. Three gotchas worth keeping: (a) a cross-origin fetch of an eBay item page only works from a tab whose origin IS ebay.com - the same call from a grailed.com tab throws on every id, so navigate to an eBay page before batch-checking liveness; (b) Depop search thumbnails come back as blurry lazy-load placeholders and the P0.jpg full-size variant 404s, so judge Depop off the card alt text (it states color and gender) or open the listing, never off the grid image; (c) the in-app pane needs ~3-4s after injecting an image grid before the screenshot has pixels in it - screenshotting immediately returns labels on white. | 2026-09-21: eBay/Etsy/Poshmark/Mercari/Depop/Grailed/AlabamaVTG all rendered in the in-app Claude Browser. Facebook is signed in and sweepable for SHIPPING, but the account's Marketplace location is set to Hamden CT - the /marketplace/birmingham/ slug resolves to Birmingham UK and /marketplace/tuscaloosa/ silently falls back to Hamden, so the Alabama LOCAL-PICKUP sweep is not reachable by URL. Changing it means editing the account's location setting, which this run did not do. FB search-grid JS extraction returns {} (blocked) - use find{query} to get a ref and click through for ids, and read tiles off a full-resolution screenshot, not a 0.6 scale one. eBay liveness via cross-origin fetch only works from an ebay.com origin tab; curl is blocked outright. | 2026-09-24: all channels swept (eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG, FB shipping via Chrome, web index); zero blocked. eBay _ipg=120 pulls ~500 unseen older ids across six queries because previous runs only logged opened listings - filter by title regex (gray/seal/russell/jerzees, drop tees/hoodies/2XL) before eyeballing. Homefield's product .js endpoint (/products/<handle>.js) answers cross-origin and gives per-variant availability in one call. FB 'vintage alabama alumni sweatshirt' returned zero with shipping radius 805; the broader 'vintage alabama sweatshirt' is the useful FB query. | 2026-09-28: all channels swept (eBay 6 queries incl. 'russell alabama sweatshirt', Etsy x2, Poshmark x2, Mercari x2, Depop, Grailed, AlabamaVTG 557 products, FB shipping via Chrome, web index); zero blocked. Poshmark search-card images lazy-load blank and JSON-LD isn't present on listing HTML via fetch — use og:image from a same-origin fetch of each listing instead. Poshmark 'vintage alabama crewneck' + department=Men is far more useful than the 'alumni' query. Seller color words cut both ways: the FOTL elephant-A patch was listed 'off white' and reads light ash heather in the close-up. | 2026-10-01: all channels swept (eBay 6 queries, Etsy x2, Poshmark x3, Mercari x2, Depop, Grailed, AlabamaVTG 559 products, FB shipping via Chrome, web index); zero blocked. Fast path that worked: from one ebay.com tab, same-origin fetch() each search URL and DOMParser the HTML - six queries in one call - with the seen ids stashed in localStorage (survives navigation, unlike window.*). Poshmark search pages fetch the same way. Etsy search via fetch only returns ~12 cards; navigate instead. Title-regex traps: /t-?shirt/ matches 'sweaTSHIRT', /champ/ matches 'Champion', and \\bs\\b matches the s in \"90's\"/\"Men's\" - each silently dropped most of the list. This run logged every title-screened id (not just opened ones) so the unseen pile should stop regrowing. | 2026-10-05: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one tab, Etsy x3 (one DataDome blank fixed by homepage re-warm), Poshmark x3 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 598 products, FB shipping via Chrome, web index x2); zero blocked. Poshmark gotcha: every listing page contains the literal boilerplate 'Not For Sale' - liveness must be read from the JSON-LD availability field, never from innerText/banner regex; a sloppy regex marked three live cards SOLD this run before the availability check corrected it. Tultex XL reference-layout cousin dropped $41 to $29 on Poshmark. Etsy second search in a row returned a blank body (DataDome) - re-warm via homepage and use a fresh query string. | 2026-10-08: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one in-app tab, Etsy x3 by navigation, Poshmark x3 via fetch, Mercari x2 in-app, Depop + Grailed via Chrome, AlabamaVTG 599 products via curl, FB shipping radius=805 + radius=161 via Chrome, web index x2); zero blocked. Gotchas: (a) the in-app javascript_tool result is DOUBLE-encoded JSON when large (a JSON string containing JSON) and gets written to a tool-results file with a trailing \"(captured at origin ...)\" line - strip it before json.loads; (b) the Chrome extension javascript_tool truncates output around 600 chars - return ids only, in halves, and filter against the seen list inside the page; (c) localStorage is per-origin, so a seen-set stashed on ebay.com is invisible on etsy.com - re-inject per site; (d) curl to ebay.com/itm returns an Error Page even with a browser UA - liveness must go through a browser tab; (e) Etsy il_794xN image variants do not always exist, il_570xN always does; (f) AlabamaVTG products.json carries the available flag, the single-product .json does not. Four new gray cousins carded: Russell seal-in-A XL (eBay), Hanes Beefy elephant-A XL (Mercari), laurel-crest L and charcoal elephant-A XL (Poshmark). Dead this run: ash full-color seal XL (eBay 377279857609) and the AlabamaVTG Gear charcoal M/L. | 2026-10-12: all channels swept (eBay 6 queries via same-origin fetch from in-app tab, Etsy x3 by navigation, Poshmark x4 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 710 products via curl, FB shipping radius=805 via Chrome, web index x2); zero blocked. Gotchas: (a) the first in-app tab hung on ebay.com and every javascript_tool call timed out even for location.href - closing it and opening a fresh tab fixed it; (b) Promise.all of six eBay search fetches exceeds the 45s tool timeout if awaited - kick it off in setTimeout, write to localStorage, read back in a second call; (c) Poshmark search-card <img> src is lazy and empty in DOMParser output - pull og:image from each listing page via fetch instead; (d) a removed Poshmark listing returns the homepage title with an \"availability\":\"available\" string from unrelated page JSON - navigate and read \"no longer available\" rather than trusting a fetch regex; (e) chrome-extension localStorage on facebook.com came back null between calls - inline the seen list instead. | 2026-10-15: eBay (6 queries via same-origin fetch+DOMParser from one in-app tab, 163 unseen ids), Etsy x3 by navigation, Poshmark x4 via fetch (106 unseen), Mercari x2 in-app, Depop (card alt text), Grailed, AlabamaVTG products.json via curl (now 330 products, down from 710 - catalog purged), web index x2. BLOCKED: Facebook - the claude-in-chrome extension reported not connected on two tries, so FB was not swept and the Birmingham Champion L is unverified. Gotchas: (a) the in-app pane reports innerWidth/innerHeight 0 from JS - size image grids in fixed px, never from the viewport; (b) Mercari thumbnail src is /photos/<id>_1.jpg - do not rewrite the suffix, it 404s; (c) Grailed listing pages give price, size and description from innerText after ~2s and the gallery <img> srcs are usable at /c_limit,w_800/; (d) a Poshmark fetch that returns the homepage og:title means the listing was removed (confirmed by navigation: 'no longer available'). Two liked-print cousins carded (charcoal Delta L on Poshmark $25, gray Russell L on Grailed $45) plus a gray Jerzees-by-Russell 42-44 USA plain-arch L on eBay $35 as a right-blank cousin. Dead: Galt Sand elephant-A back gray L (eBay + Poshmark) and the Lee Sport elephant-A XL. | 2026-10-19: all channels swept, zero blocked - Facebook back (claude-in-chrome connected, profile signed in; FB javascript_tool href extraction worked this time, so ids came straight from a[href*='/marketplace/item/'] with the seen list inlined). eBay 6 queries (574 ids, 140 unseen) via same-origin fetch+DOMParser in setTimeout -> localStorage, read back after 20s. Poshmark 4 queries x (Men, all) via fetch (111 unseen). Etsy x3 by navigation; Mercari x2 in-app; Depop via same-origin fetch of /products/<slug>/ for og:image + meta description (size/price only on the rendered page - screenshot it); Grailed; AlabamaVTG products.json via curl (491 products, logged all 457 unseen ids this run so the pile stops regrowing). Gotchas: (a) the in-app pane is ~800px wide - image grids wider than ~6x128px get cut off on the right; (b) the eBay J&M crest cousin 257778070671 went OutOfStock and reappeared as relist 257802791600 at the same price - a cousin 'dying' can be a relist, search the title before moving it to sold; (c) Depop search sort=newlyListed is ignored in the URL (redirects to relevance) - nearly all 24 results were unseen anyway. | 2026-10-22: all channels except Facebook swept (Chrome extension not connected on three tries). New fast path for getting big extractor output into Python: the in-app javascript_tool saves any result over the token limit to a tool-results file, so return JSON.stringify(data)+'#PAD#'+'x'.repeat(180000) and parse the file (outer JSON string, strip the '(captured at origin' trailer, split on #PAD#) - no need to inline the seen list into the page. A localhost CORS server does NOT work: ebay.com's CSP blocks fetch to 127.0.0.1. Dead this run: the Depop Lee Sport seal+ribbon L (eBay copy 960077349003 still live). Grailed Russell elephant-A L 89585629 dropped $45->$40; Etsy laurel XL 4461167693 back to $72. | 2026-10-29: Etsy search returned a bare 429 on the first try even after a homepage warm-up; a second homepage visit then the search (without order=date_desc) worked. Depop P10.jpg thumbs are tiny - swap to P0.jpg (1280px) for eyeballing. eBay item specifics are readable from a same-origin fetch via DOMParser '.ux-labels-values' (brand/size/color) - quicker than navigating. | 2026-11-02: Poshmark search tiles are now .tiles_container__tile--redesign with data-et-prop-listing_id on the anchor and lazy <source srcset> images (most null until scrolled) - pull og:image per listing via same-origin fetch of /listing/x-<id> instead. Mercari same-origin fetch of /search returns no item anchors (client-rendered) - navigate each query. ebaydesc.com description fetch is blocked from the ebay.com tab. | 2026-11-05: fetch('https://drewhoover.com/bama-alumni-grail/data/seen.json') works cross-origin from every marketplace tab, so dedupe in-page instead of pasting ids. eBay answers an 1889-byte stub when same-origin fetches come too fast; space them ~2s and retry, and keep each javascript_tool call under 45s. Poshmark /listing/x-<id> resolves any listing without the slug and a 404 there means gone. | 2026-11-09: AlabamaVTG products.json via curl now answers 429 \"local_rate_limited\"; the same fetch from any in-app browser tab (cross-origin) returns 200 - use the browser. A large in-page innerHTML image injected into the eBay tab sometimes never paints (s-l800 variant may not exist); curl the s-l500/s-l1600 image to scratchpad and Read it instead. | 2026-11-12: the PAD trick works inside browser_batch too - several javascript_tool dumps in one batch land in one tool-results file; each item's text is a truncated outer JSON string, so wrap the pre-#PAD# slice in quotes and json.loads it twice. Mercari item pages: price is [data-testid=ItemPrice], size/condition in [data-testid=ItemInfo]; a dead item serves HTTP 410 'Not Available'. Mercari full-size photos curl fine with a browser UA at /photos/<id>_N.jpg?width=1280. Etsy search cards expose no title text to innerText - eyeball the thumbs. | 2026-11-16: eBay item-specifics selector .ux-labels-values now returns nothing from DOMParser; read [data-testid=x-about-this-item] dl / .ux-layout-section-evo__col text instead (gives Size/Color/Brand). Etsy homepage answers 403 on first hit but the search navigation right after works. Grailed listing innerText puts the main price only in the rendered buy box - the first '$' match in innerText can be a Similar Listings price; screenshot to confirm. Poshmark 'Size: Various' + NWT + new seller = reproduction of a vintage print, not vintage. | 2026-11-19: a Mercari item that served 410 'Not Available' one run can come back on_sale later (m13404548397) - re-check dead Mercari cards via same-origin fetch of /us/item/<id>/ and the \"status\":\"on_sale\" string before leaving them in the sold tier. Etsy homepage 403 then a ~4s wait then the search navigation works; the in-app computer scroll action fails after navigation without a fresh screenshot, so scroll with window.scrollTo inside javascript_tool. Grailed liveness: same-origin fetch of /listings/<id> exposes \"sold\":false and schema.org InStock, but the price still needs the rendered buy box. | 2026-11-23: claude-in-chrome reconnected, FB Marketplace swept again (signed in; in-page fetch to drewhoover.com is blocked by FB CSP - dedupe locally). Mercari search tiles: the JS output guard blocks results containing image URLs with query strings - return ids/titles only, or render the grid in-page and screenshot. eBay item-page liveness: the regex on DOMParser body text false-positives as ENDED (script text); use [data-testid=d-statusmessage] text plus presence of [data-testid=x-bin-action]. eBay starts answering 403 after ~40 fetches in a run - do the card re-verify before the second search pass. AlabamaVTG products.json is now 576 items. | 2026-11-26: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; profile location is New Haven CT so only the radius=805 shipping pass runs). Etsy listing pages DO answer a same-origin fetch from an etsy.com tab (/listing/<id>): og:image, price and JSON-LD availability (LimitedAvailability = live, OutOfStock = sold) in one call - no need to navigate per listing. FB search grids are virtualized: ids collected after scrolling differ from the ones in the DOM after scrollTo(0,0), so collect ids while scrolled and screen the grid by 0.6-scale screenshots. Homefield /products/<handle>.js via curl returns a non-JSON challenge - fetch it from a browser tab. A single response that mixes a Bash call with an in-app browser_batch can get the batch bounced by the permission classifier; reissue it alone."
+  "notes": "Facebook Marketplace unblocked 2026-08-30 when Drew signed the Chrome profile into Facebook. FB relevance collapses under sortBy=creation_time_descend — use default (suggested) sort, and sweep local pickup separately from shipping. | 2026-08-31: FB image srcs are unreadable from JS (blocked) — screenshot the results grid instead. Etsy/eBay/Depop/Grailed/Poshmark grids are best eyeballed by injecting a labeled <img> grid into a live marketplace tab (file:// previews render as static snapshots and never load images). | 2026-09-03: Mercari DID render in the in-app Claude Browser this run (item titles live in the card <img alt>, not the anchor text) — the 'real Chrome only' note is no longer absolute. Facebook was the only blocked channel. Verify eBay liveness with the JSON-LD schema.org availability string, NOT innerText phrase matching — eBay's inline scripts contain both 'This listing has ended' and 'Buy It Now' on every page and produce false positives either way. | 2026-09-07: Mercari, Depop, Grailed, Poshmark and Etsy all rendered fine in the in-app Claude Browser; only Facebook was blocked (extension offline). Image-grid eyeballing must render at scrollY 0 in ONE viewport - the in-app pane does not paint below the fold and returns blank screenshots, and computer{action:'zoom'} region-cropping is not supported there, so magnify by rendering a single <img> oversized inside an overflow:hidden div instead. Search-result thumbnails desaturate: etsy:4538672718 read gray in the grid and is maroon at full size. eBay liveness via a cross-origin fetch of the item page + regex on the JSON-LD availability string works and is cheap - seven ids in one call. | 2026-09-10: eBay, Etsy, Poshmark, Mercari, Depop, Grailed and the AlabamaVTG products.json sweep all rendered in the in-app Claude Browser; only Facebook was blocked. Two gotchas re-confirmed: (a) an injected extractor function does NOT survive navigation, so inline the whole extractor in every javascript_tool call rather than stashing it on window; (b) Etsy listing pages cannot be read by cross-origin fetch (returns an ~800-byte stub) - navigate to the listing to check liveness, while eBay JSON-LD availability via cross-origin fetch works fine and checked five ids in one call. eBay 318838769762 went OutOfStock three days after listing, so the correct blank at ~$18 sells inside a week: sweep newest-first more often than twice weekly. | 2026-09-14: FACEBOOK UNBLOCKED for the first time since Aug 30 - the claude-in-chrome extension reported one connected local browser and the Chrome profile was still signed in to Facebook, so shipping (radius=805) and local-pickup (radius=161) both swept clean. Two FB gotchas: (a) a /marketplace/search URL without an explicit radius silently collapses to the profile's home city within 60 mi and returns 'No listings found' even for queries that have hits - always pass radius; (b) the empty-state copy keeps saying 'within 60 miles' even after the radius filter visibly updates, so trust the filter rail, not the message. Also: an Etsy search URL with &order=date_desc can return a hard zero for a query that returns 64 results without it - drop the sort before concluding a term is dead. All ten channels rendered in the in-app Claude Browser except Facebook, which needs real Chrome. | 2026-09-17: eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG and Facebook (both shipping radius=805 and local pickup radius=161) all swept - zero blocked channels for the second run running. Three gotchas worth keeping: (a) a cross-origin fetch of an eBay item page only works from a tab whose origin IS ebay.com - the same call from a grailed.com tab throws on every id, so navigate to an eBay page before batch-checking liveness; (b) Depop search thumbnails come back as blurry lazy-load placeholders and the P0.jpg full-size variant 404s, so judge Depop off the card alt text (it states color and gender) or open the listing, never off the grid image; (c) the in-app pane needs ~3-4s after injecting an image grid before the screenshot has pixels in it - screenshotting immediately returns labels on white. | 2026-09-21: eBay/Etsy/Poshmark/Mercari/Depop/Grailed/AlabamaVTG all rendered in the in-app Claude Browser. Facebook is signed in and sweepable for SHIPPING, but the account's Marketplace location is set to Hamden CT - the /marketplace/birmingham/ slug resolves to Birmingham UK and /marketplace/tuscaloosa/ silently falls back to Hamden, so the Alabama LOCAL-PICKUP sweep is not reachable by URL. Changing it means editing the account's location setting, which this run did not do. FB search-grid JS extraction returns {} (blocked) - use find{query} to get a ref and click through for ids, and read tiles off a full-resolution screenshot, not a 0.6 scale one. eBay liveness via cross-origin fetch only works from an ebay.com origin tab; curl is blocked outright. | 2026-09-24: all channels swept (eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG, FB shipping via Chrome, web index); zero blocked. eBay _ipg=120 pulls ~500 unseen older ids across six queries because previous runs only logged opened listings - filter by title regex (gray/seal/russell/jerzees, drop tees/hoodies/2XL) before eyeballing. Homefield's product .js endpoint (/products/<handle>.js) answers cross-origin and gives per-variant availability in one call. FB 'vintage alabama alumni sweatshirt' returned zero with shipping radius 805; the broader 'vintage alabama sweatshirt' is the useful FB query. | 2026-09-28: all channels swept (eBay 6 queries incl. 'russell alabama sweatshirt', Etsy x2, Poshmark x2, Mercari x2, Depop, Grailed, AlabamaVTG 557 products, FB shipping via Chrome, web index); zero blocked. Poshmark search-card images lazy-load blank and JSON-LD isn't present on listing HTML via fetch — use og:image from a same-origin fetch of each listing instead. Poshmark 'vintage alabama crewneck' + department=Men is far more useful than the 'alumni' query. Seller color words cut both ways: the FOTL elephant-A patch was listed 'off white' and reads light ash heather in the close-up. | 2026-10-01: all channels swept (eBay 6 queries, Etsy x2, Poshmark x3, Mercari x2, Depop, Grailed, AlabamaVTG 559 products, FB shipping via Chrome, web index); zero blocked. Fast path that worked: from one ebay.com tab, same-origin fetch() each search URL and DOMParser the HTML - six queries in one call - with the seen ids stashed in localStorage (survives navigation, unlike window.*). Poshmark search pages fetch the same way. Etsy search via fetch only returns ~12 cards; navigate instead. Title-regex traps: /t-?shirt/ matches 'sweaTSHIRT', /champ/ matches 'Champion', and \\bs\\b matches the s in \"90's\"/\"Men's\" - each silently dropped most of the list. This run logged every title-screened id (not just opened ones) so the unseen pile should stop regrowing. | 2026-10-05: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one tab, Etsy x3 (one DataDome blank fixed by homepage re-warm), Poshmark x3 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 598 products, FB shipping via Chrome, web index x2); zero blocked. Poshmark gotcha: every listing page contains the literal boilerplate 'Not For Sale' - liveness must be read from the JSON-LD availability field, never from innerText/banner regex; a sloppy regex marked three live cards SOLD this run before the availability check corrected it. Tultex XL reference-layout cousin dropped $41 to $29 on Poshmark. Etsy second search in a row returned a blank body (DataDome) - re-warm via homepage and use a fresh query string. | 2026-10-08: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one in-app tab, Etsy x3 by navigation, Poshmark x3 via fetch, Mercari x2 in-app, Depop + Grailed via Chrome, AlabamaVTG 599 products via curl, FB shipping radius=805 + radius=161 via Chrome, web index x2); zero blocked. Gotchas: (a) the in-app javascript_tool result is DOUBLE-encoded JSON when large (a JSON string containing JSON) and gets written to a tool-results file with a trailing \"(captured at origin ...)\" line - strip it before json.loads; (b) the Chrome extension javascript_tool truncates output around 600 chars - return ids only, in halves, and filter against the seen list inside the page; (c) localStorage is per-origin, so a seen-set stashed on ebay.com is invisible on etsy.com - re-inject per site; (d) curl to ebay.com/itm returns an Error Page even with a browser UA - liveness must go through a browser tab; (e) Etsy il_794xN image variants do not always exist, il_570xN always does; (f) AlabamaVTG products.json carries the available flag, the single-product .json does not. Four new gray cousins carded: Russell seal-in-A XL (eBay), Hanes Beefy elephant-A XL (Mercari), laurel-crest L and charcoal elephant-A XL (Poshmark). Dead this run: ash full-color seal XL (eBay 377279857609) and the AlabamaVTG Gear charcoal M/L. | 2026-10-12: all channels swept (eBay 6 queries via same-origin fetch from in-app tab, Etsy x3 by navigation, Poshmark x4 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 710 products via curl, FB shipping radius=805 via Chrome, web index x2); zero blocked. Gotchas: (a) the first in-app tab hung on ebay.com and every javascript_tool call timed out even for location.href - closing it and opening a fresh tab fixed it; (b) Promise.all of six eBay search fetches exceeds the 45s tool timeout if awaited - kick it off in setTimeout, write to localStorage, read back in a second call; (c) Poshmark search-card <img> src is lazy and empty in DOMParser output - pull og:image from each listing page via fetch instead; (d) a removed Poshmark listing returns the homepage title with an \"availability\":\"available\" string from unrelated page JSON - navigate and read \"no longer available\" rather than trusting a fetch regex; (e) chrome-extension localStorage on facebook.com came back null between calls - inline the seen list instead. | 2026-10-15: eBay (6 queries via same-origin fetch+DOMParser from one in-app tab, 163 unseen ids), Etsy x3 by navigation, Poshmark x4 via fetch (106 unseen), Mercari x2 in-app, Depop (card alt text), Grailed, AlabamaVTG products.json via curl (now 330 products, down from 710 - catalog purged), web index x2. BLOCKED: Facebook - the claude-in-chrome extension reported not connected on two tries, so FB was not swept and the Birmingham Champion L is unverified. Gotchas: (a) the in-app pane reports innerWidth/innerHeight 0 from JS - size image grids in fixed px, never from the viewport; (b) Mercari thumbnail src is /photos/<id>_1.jpg - do not rewrite the suffix, it 404s; (c) Grailed listing pages give price, size and description from innerText after ~2s and the gallery <img> srcs are usable at /c_limit,w_800/; (d) a Poshmark fetch that returns the homepage og:title means the listing was removed (confirmed by navigation: 'no longer available'). Two liked-print cousins carded (charcoal Delta L on Poshmark $25, gray Russell L on Grailed $45) plus a gray Jerzees-by-Russell 42-44 USA plain-arch L on eBay $35 as a right-blank cousin. Dead: Galt Sand elephant-A back gray L (eBay + Poshmark) and the Lee Sport elephant-A XL. | 2026-10-19: all channels swept, zero blocked - Facebook back (claude-in-chrome connected, profile signed in; FB javascript_tool href extraction worked this time, so ids came straight from a[href*='/marketplace/item/'] with the seen list inlined). eBay 6 queries (574 ids, 140 unseen) via same-origin fetch+DOMParser in setTimeout -> localStorage, read back after 20s. Poshmark 4 queries x (Men, all) via fetch (111 unseen). Etsy x3 by navigation; Mercari x2 in-app; Depop via same-origin fetch of /products/<slug>/ for og:image + meta description (size/price only on the rendered page - screenshot it); Grailed; AlabamaVTG products.json via curl (491 products, logged all 457 unseen ids this run so the pile stops regrowing). Gotchas: (a) the in-app pane is ~800px wide - image grids wider than ~6x128px get cut off on the right; (b) the eBay J&M crest cousin 257778070671 went OutOfStock and reappeared as relist 257802791600 at the same price - a cousin 'dying' can be a relist, search the title before moving it to sold; (c) Depop search sort=newlyListed is ignored in the URL (redirects to relevance) - nearly all 24 results were unseen anyway. | 2026-10-22: all channels except Facebook swept (Chrome extension not connected on three tries). New fast path for getting big extractor output into Python: the in-app javascript_tool saves any result over the token limit to a tool-results file, so return JSON.stringify(data)+'#PAD#'+'x'.repeat(180000) and parse the file (outer JSON string, strip the '(captured at origin' trailer, split on #PAD#) - no need to inline the seen list into the page. A localhost CORS server does NOT work: ebay.com's CSP blocks fetch to 127.0.0.1. Dead this run: the Depop Lee Sport seal+ribbon L (eBay copy 960077349003 still live). Grailed Russell elephant-A L 89585629 dropped $45->$40; Etsy laurel XL 4461167693 back to $72. | 2026-10-29: Etsy search returned a bare 429 on the first try even after a homepage warm-up; a second homepage visit then the search (without order=date_desc) worked. Depop P10.jpg thumbs are tiny - swap to P0.jpg (1280px) for eyeballing. eBay item specifics are readable from a same-origin fetch via DOMParser '.ux-labels-values' (brand/size/color) - quicker than navigating. | 2026-11-02: Poshmark search tiles are now .tiles_container__tile--redesign with data-et-prop-listing_id on the anchor and lazy <source srcset> images (most null until scrolled) - pull og:image per listing via same-origin fetch of /listing/x-<id> instead. Mercari same-origin fetch of /search returns no item anchors (client-rendered) - navigate each query. ebaydesc.com description fetch is blocked from the ebay.com tab. | 2026-11-05: fetch('https://drewhoover.com/bama-alumni-grail/data/seen.json') works cross-origin from every marketplace tab, so dedupe in-page instead of pasting ids. eBay answers an 1889-byte stub when same-origin fetches come too fast; space them ~2s and retry, and keep each javascript_tool call under 45s. Poshmark /listing/x-<id> resolves any listing without the slug and a 404 there means gone. | 2026-11-09: AlabamaVTG products.json via curl now answers 429 \"local_rate_limited\"; the same fetch from any in-app browser tab (cross-origin) returns 200 - use the browser. A large in-page innerHTML image injected into the eBay tab sometimes never paints (s-l800 variant may not exist); curl the s-l500/s-l1600 image to scratchpad and Read it instead. | 2026-11-12: the PAD trick works inside browser_batch too - several javascript_tool dumps in one batch land in one tool-results file; each item's text is a truncated outer JSON string, so wrap the pre-#PAD# slice in quotes and json.loads it twice. Mercari item pages: price is [data-testid=ItemPrice], size/condition in [data-testid=ItemInfo]; a dead item serves HTTP 410 'Not Available'. Mercari full-size photos curl fine with a browser UA at /photos/<id>_N.jpg?width=1280. Etsy search cards expose no title text to innerText - eyeball the thumbs. | 2026-11-16: eBay item-specifics selector .ux-labels-values now returns nothing from DOMParser; read [data-testid=x-about-this-item] dl / .ux-layout-section-evo__col text instead (gives Size/Color/Brand). Etsy homepage answers 403 on first hit but the search navigation right after works. Grailed listing innerText puts the main price only in the rendered buy box - the first '$' match in innerText can be a Similar Listings price; screenshot to confirm. Poshmark 'Size: Various' + NWT + new seller = reproduction of a vintage print, not vintage. | 2026-11-19: a Mercari item that served 410 'Not Available' one run can come back on_sale later (m13404548397) - re-check dead Mercari cards via same-origin fetch of /us/item/<id>/ and the \"status\":\"on_sale\" string before leaving them in the sold tier. Etsy homepage 403 then a ~4s wait then the search navigation works; the in-app computer scroll action fails after navigation without a fresh screenshot, so scroll with window.scrollTo inside javascript_tool. Grailed liveness: same-origin fetch of /listings/<id> exposes \"sold\":false and schema.org InStock, but the price still needs the rendered buy box. | 2026-11-23: claude-in-chrome reconnected, FB Marketplace swept again (signed in; in-page fetch to drewhoover.com is blocked by FB CSP - dedupe locally). Mercari search tiles: the JS output guard blocks results containing image URLs with query strings - return ids/titles only, or render the grid in-page and screenshot. eBay item-page liveness: the regex on DOMParser body text false-positives as ENDED (script text); use [data-testid=d-statusmessage] text plus presence of [data-testid=x-bin-action]. eBay starts answering 403 after ~40 fetches in a run - do the card re-verify before the second search pass. AlabamaVTG products.json is now 576 items. | 2026-11-26: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; profile location is New Haven CT so only the radius=805 shipping pass runs). Etsy listing pages DO answer a same-origin fetch from an etsy.com tab (/listing/<id>): og:image, price and JSON-LD availability (LimitedAvailability = live, OutOfStock = sold) in one call - no need to navigate per listing. FB search grids are virtualized: ids collected after scrolling differ from the ones in the DOM after scrollTo(0,0), so collect ids while scrolled and screen the grid by 0.6-scale screenshots. Homefield /products/<handle>.js via curl returns a non-JSON challenge - fetch it from a browser tab. A single response that mixes a Bash call with an in-app browser_batch can get the batch bounced by the permission classifier; reissue it alone. | 2026-11-30: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; shipping radius=805 only). FB anchors expose innerText (price + title) to javascript_tool, so unseen ids can be title-screened in-page: scroll in 600px steps collecting {id: innerText} into a window map, then return only the unseen ones in 9-item slices to stay under the ~600-char output cap. An open Messenger chat popup covers the lower-right tiles in FB screenshots - rely on the title map for those. Mercari full-size images load in an injected grid from https://u-mercari-images.mercdn.net/photos/<id>_1.jpg?width=400. Several seen.json live-cousin verdicts were stale against the dossier (sold weeks ago) - the dossier SETS array, not seen.json, is the list of cards to re-verify."
  },
  "seen": [
   {
@@ -143,8 +143,8 @@
    "id": "ebay:287514759556",
    "title": "VTG 90s Russell Athletic UA Crimson Tide Sweatshirt Men L USA",
    "price": 45.59,
-   "verdict": "live-cousin",
-   "why": "real UA seal printed large, Russell USA blank, size L; charcoal not ash and ribbon reads ALABAMA not ALUMNI. Re-verified live (InStock, $47.99) 2026-09-14. | Re-verified live (InStock, $47.99) 2026-09-21. | Re-verified live (InStock, same price) 2026-09-24. | Re-verified live 2026-10-01 (InStock, $45.59). | live 2026-10-12 $45.59 | live 2026-10-15 $45.59"
+   "verdict": "sold-cousin",
+   "why": "real UA seal printed large, Russell USA blank, size L; charcoal not ash and ribbon reads ALABAMA not ALUMNI. Re-verified live (InStock, $47.99) 2026-09-14. | Re-verified live (InStock, $47.99) 2026-09-21. | Re-verified live (InStock, same price) 2026-09-24. | Re-verified live 2026-10-01 (InStock, $45.59). | live 2026-10-12 $45.59 | live 2026-10-15 $45.59 | 2026-11-30: sold Oct 26 at $45.59"
   },
   {
    "id": "ebay:198514321395",
@@ -3102,8 +3102,8 @@
   {
    "id": "ebay:820173144498",
    "title": "Galt Sand ash crew L — straight ALABAMA over seal",
-   "verdict": "live-cousin",
-   "why": "ash, straight crimson ALABAMA + full seal below, CRIMSON TIDE cuff; no ALUMNI; grimy front; $40 (2026-09-28) | Re-verified live 2026-10-01 (InStock, $40). | live 2026-10-15 $40"
+   "verdict": "sold-cousin",
+   "why": "ash, straight crimson ALABAMA + full seal below, CRIMSON TIDE cuff; no ALUMNI; grimy front; $40 (2026-09-28) | Re-verified live 2026-10-01 (InStock, $40). | live 2026-10-15 $40 | 2026-11-30: ended by seller Nov 21, last $40"
   },
   {
    "id": "alabamavtg:vintage-alabama-x-gear-grey-crewneck-sweatshirt-m-l",
@@ -4222,8 +4222,8 @@
   {
    "id": "ebay:257778070671",
    "title": "J&M Sportswear ash crest+wreath+ALABAMA banner XL (certifiedtreasurehunter)",
-   "verdict": "live-cousin",
-   "why": "ash gray, laurel crest + red ALABAMA ribbon banner, XL, J&M USA, $49.98 free ship; crest not the circular seal, no ALUMNI (2026-10-05) | live 2026-10-15 $49.98"
+   "verdict": "sold-cousin",
+   "why": "ash gray, laurel crest + red ALABAMA ribbon banner, XL, J&M USA, $49.98 free ship; crest not the circular seal, no ALUMNI (2026-10-05) | live 2026-10-15 $49.98 | 2026-11-30: ended Oct 17; relisted as 267845940966 (live $49.98)"
   },
   {
    "id": "ebay:407266505910",
@@ -6663,8 +6663,8 @@
   {
    "id": "ebay:237113377325",
    "title": "Vintage Alabama Crimson Tide Sweatshirt Mens XL Crewneck Russell Made USA",
-   "verdict": "live-cousin",
-   "why": "ash Russell USA XL: arched UNIVERSITY OF ALABAMA, seal inside crimson block A, CRIMSON TIDE arch; $45+$10.99 (Chipley FL, VTG Vintage and Thrifted Gems 8013) — carded 2026-10-08 | live 2026-10-15 $45",
+   "verdict": "sold-cousin",
+   "why": "ash Russell USA XL: arched UNIVERSITY OF ALABAMA, seal inside crimson block A, CRIMSON TIDE arch; $45+$10.99 (Chipley FL, VTG Vintage and Thrifted Gems 8013) — carded 2026-10-08 | live 2026-10-15 $45 | 2026-11-30: sold Nov 26 at $45",
    "price": 45.0
   },
   {
@@ -9510,8 +9510,8 @@
   {
    "id": "mercari:m13404548397",
    "title": "Vintage 90s Alabama Crimson Tide Sweatshirt XL Hanes Beefy Made USA Gray",
-   "verdict": "live-cousin-liked-print",
-   "why": "ash Hanes Beefy USA XL: CRIMSON TIDE arch over the elephant-through-the-A, ALABAMA below — the second-target print in an XL; $58, seller 36 reviews — carded 2026-10-08 | live 2026-10-15 $58 | 2026-11-12: Mercari 410 Not Available; was the Hanes Beefy elephant-A XL card at $58 | 2026-11-19: LIVE AGAIN - item page renders on_sale at $58 (+$8.49 ship); card moved back to the live tier",
+   "verdict": "sold-cousin",
+   "why": "ash Hanes Beefy USA XL: CRIMSON TIDE arch over the elephant-through-the-A, ALABAMA below — the second-target print in an XL; $58, seller 36 reviews — carded 2026-10-08 | live 2026-10-15 $58 | 2026-11-12: Mercari 410 Not Available; was the Hanes Beefy elephant-A XL card at $58 | 2026-11-19: LIVE AGAIN - item page renders on_sale at $58 (+$8.49 ship); card moved back to the live tier | 2026-11-30: HTTP 410 Not Available again (was back on sale Nov 19 at $58) - re-check next run",
    "price": 58.0
   },
   {
@@ -9843,14 +9843,14 @@
   {
    "id": "ebay:860027203100",
    "title": "Russell Athletic ash crew XL USA - UA seal over crimson-edged bars + ALABAMA ribbon banner",
-   "verdict": "live-cousin",
-   "why": "true ash, real 1831 seal centered, ALABAMA ribbon below, Russell USA 50/50 XL; no outline wordmark, banner not ALUMNI; $24.99 OBO + $6.99, Lumadealz Jacksonville (2026-10-12) | live 2026-10-15 $24.99"
+   "verdict": "sold-cousin",
+   "why": "true ash, real 1831 seal centered, ALABAMA ribbon below, Russell USA 50/50 XL; no outline wordmark, banner not ALUMNI; $24.99 OBO + $6.99, Lumadealz Jacksonville (2026-10-12) | live 2026-10-15 $24.99 | 2026-11-30: sold Nov 5, last $24.99"
   },
   {
    "id": "poshmark:6aca57eb83b26cf9063d6aab",
    "title": "Russell ash seal+ribbon XL (Poshmark copy of ebay:860027203100)",
-   "verdict": "live-cousin",
-   "why": "same seller crosslist, $25 (2026-10-12) | live 2026-10-15 $25"
+   "verdict": "sold-cousin",
+   "why": "same seller crosslist, $25 (2026-10-12) | live 2026-10-15 $25 | 2026-11-30: OutOfStock"
   },
   {
    "id": "ebay:407283491105",
@@ -13302,8 +13302,8 @@
   {
    "id": "poshmark:6acce20eb552237712d2af3c",
    "title": "Vintage Alabama Crimson Roll Tide Crewneck Sweatshirt Men’s Large Delta Tag Gray",
-   "verdict": "live-cousin-liked-print",
-   "why": "opened 2026-10-15: charcoal Delta fifty-fifty USA crew, size L (chest 24, length 27), straight-set crimson ALABAMA over a crimson block A with the elephant striding through it and a CRIMSON TIDE ribbon below - the liked elephant-A print, charcoal not ash, some letter cracking. $25 hdfaber, InStock.",
+   "verdict": "sold-cousin",
+   "why": "opened 2026-10-15: charcoal Delta fifty-fifty USA crew, size L (chest 24, length 27), straight-set crimson ALABAMA over a crimson block A with the elephant striding through it and a CRIMSON TIDE ribbon below - the liked elephant-A print, charcoal not ash, some letter cracking. $25 hdfaber, InStock. | 2026-11-30: sold (OutOfStock), last $25",
    "price": 25.0
   },
   {
@@ -15051,7 +15051,8 @@
    "id": "ebay:960077349003",
    "title": "Lee Sport grey L - embroidered ALABAMA + seal + CRIMSON TIDE, V-notch",
    "verdict": "live-cousin",
-   "why": "2026-10-19: gray, seal+banner layout, L, $34.99; carded as second copy on the Depop Lee Sport card"
+   "why": "2026-10-19: gray, seal+banner layout, L, $34.99; carded as second copy on the Depop Lee Sport card | 2026-11-30: price $34.99 -> $31.49, still live",
+   "price": 31.49
   },
   {
    "id": "depop:dzms_vintage-vintage-alabama-crimson-tide-gray-addd",
@@ -15122,8 +15123,8 @@
   {
    "id": "poshmark:6ad29b2ccf80059372b20762",
    "title": "Russell XL USA - UNIVERSITY OF ALABAMA circle + A (copy of ebay:237113377325)",
-   "verdict": "live-cousin",
-   "why": "2026-10-19: Poshmark cross-post of existing cousin, $48"
+   "verdict": "sold-cousin",
+   "why": "2026-10-19: Poshmark cross-post of existing cousin, $48 | 2026-11-30: listing 404 - removed"
   },
   {
    "id": "ebay:117041229948",
@@ -31125,8 +31126,8 @@
   {
    "id": "ebay:940079213396",
    "title": "MV Sport heather gray XL - UNIVERSITY OF arched / full university seal / ALABAMA",
-   "verdict": "live-cousin",
-   "why": "2026-11-12: opened: gray, real seal dead center, MV Sport, XL, $28.49 + $6.08 ship, MDB_collective (743, 100%), Buffalo NY. No outline ALABAMA wordmark, no ALUMNI. Carded. | 2026-11-19: live, $28.49/$29.99 -> $26.99",
+   "verdict": "sold-cousin",
+   "why": "2026-11-12: opened: gray, real seal dead center, MV Sport, XL, $28.49 + $6.08 ship, MDB_collective (743, 100%), Buffalo NY. No outline ALABAMA wordmark, no ALUMNI. Carded. | 2026-11-19: live, $28.49/$29.99 -> $26.99 | 2026-11-30: sold Nov 20 at $26.99",
    "price": 26.99
   },
   {
@@ -32705,14 +32706,14 @@
   {
    "id": "ebay:860143149683",
    "title": "FOTL light ash elephant-A in laurel XL $15.99",
-   "verdict": "cousin",
-   "why": "2026-11-16: carded: second-target family, FOTL USA XL, fair condition / READ flaws."
+   "verdict": "sold-cousin",
+   "why": "2026-11-16: carded: second-target family, FOTL USA XL, fair condition / READ flaws. | 2026-11-30: sold Nov 28, last $15.99"
   },
   {
    "id": "poshmark:6af63dff19212552f7e08ec1",
    "title": "Striped light ash ALABAMA arched over full seal XL $20",
-   "verdict": "cousin",
-   "why": "2026-11-16: carded: same print as ebay:398061658097 (L), this one XL. | 2026-11-26: price now $15.",
+   "verdict": "sold-cousin",
+   "why": "2026-11-16: carded: same print as ebay:398061658097 (L), this one XL. | 2026-11-26: price now $15. | 2026-11-30: listing 404 - removed, last $15",
    "price": 15
   },
   {
@@ -39074,8 +39075,8 @@
   {
    "id": "ebay:366833084543",
    "title": "Vintage 90s Alabama Crimson Tide Sweatshirt Mens Large Heather Gray Raglan",
-   "verdict": "live-cousin-liked-print",
-   "why": "2026-11-26: NEW CARD. Heather gray raglan L, arched crimson ALABAMA over a solid crimson block A with the elephant standing in front of it, CRIMSON TIDE scroll below. Close variant of the liked elephant-A print (elephant stands in front of the A, not through it). $19.95 OBO + $7.99 ship, seller CritterzClothing 814 / 99.7%, ~22-23in pit per tape photo, USA, no tag photo.",
+   "verdict": "sold-cousin",
+   "why": "2026-11-26: NEW CARD. Heather gray raglan L, arched crimson ALABAMA over a solid crimson block A with the elephant standing in front of it, CRIMSON TIDE scroll below. Close variant of the liked elephant-A print (elephant stands in front of the A, not through it). $19.95 OBO + $7.99 ship, seller CritterzClothing 814 / 99.7%, ~22-23in pit per tape photo, USA, no tag photo. | 2026-11-30: ended by the seller Nov 29 (no longer available), last $19.95",
    "price": 19.95,
    "url": "https://www.ebay.com/itm/366833084543"
   },
@@ -40792,6 +40793,2432 @@
    "title": "sweep marker",
    "verdict": "sweep-marker",
    "why": "2026-11-26: eBay 7q via same-origin fetch (153 unseen; 21 grid-eyeballed, 3 opened), Etsy 3q by navigation (14 unseen, 8 grid), Poshmark 4q x2 dept via fetch (44 unseen, 7 grid), Mercari 2q in-app (18 unseen, 6 enlarged), Depop 1q (7 unseen, 3 grid), Grailed 1q (5), AlabamaVTG products.json 348 (38 unseen, none a gray crew), Facebook 2 shipping queries radius=805 via claude-in-chrome (28+42 unseen, 1 opened), web index 2q (0 unseen). FB local-pickup Alabama sweep not run (profile location New Haven CT). 0 exact, 1 new cousin (eBay 366833084543 heather gray raglan L arched ALABAMA / elephant in front of block A / CRIMSON TIDE scroll, $19.95). Dead: Etsy The Game embroidered elephant-A L 4603658142 sold. Price moves: Etsy Russell arch-seal XL 4604581311 $58.90->$52.70; Poshmark striped arch-seal XL $20->$15; Poshmark Champion RW elephant-A L $42->$40; Etsy laurel XL 4461167693 reads $72. All 15 eBay cards, 5 Poshmark, 4 Mercari, 2 Grailed, 4 other Etsy, AlabamaVTG Jerzees L ($50), Homefield (L/XL in stock $68) and FB Champion L ($35) re-verified live."
+  },
+  {
+   "id": "ebay:168891198549",
+   "title": "Champion Men's Alabama Alumni Red Fleece Crewneck Pullover Embroidered Logo L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 26.0
+  },
+  {
+   "id": "ebay:296907543655",
+   "title": "Alabama Crimson Tide Shirt Mens Large Sweater Sweatshirt Crewneck Gray Vintage",
+   "verdict": "off-target-print",
+   "why": "2026-11-30: opened: Pro Player gray L, arched ALABAMA over elephant-head oval EST 1831 + CRIMSON TIDE - no seal, no ALUMNI, not the elephant-through-the-A",
+   "price": 12.5
+  },
+  {
+   "id": "ebay:206736031329",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Mens M Champion Reverse Crewneck 90s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 24.95
+  },
+  {
+   "id": "ebay:860183443057",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Mens XL Red Crewneck Retro Bama 90s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 29.99
+  },
+  {
+   "id": "ebay:960244044254",
+   "title": "Alabama Crimson Tide Sweatshirt Mens XL Champion Reverse Weave Crewneck NCAA",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray Champion RW plain arch ALABAMA",
+   "price": 34.99
+  },
+  {
+   "id": "ebay:287768306330",
+   "title": "University Of Alabama Crimson Tide Sweatshirt Size M Gray Roll Tide Champion",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 18.0
+  },
+  {
+   "id": "ebay:237211607221",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Mens 2XL Gray College Crewneck Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 25.5
+  },
+  {
+   "id": "ebay:327364919933",
+   "title": "MV Sport University of Alabama Crewneck Mens Large Heather Gray Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray MV Sport script A only",
+   "price": 18.97
+  },
+  {
+   "id": "ebay:397979802924",
+   "title": "Alabama Crimson Tide Sweatshirt Mens Small gray mv sport football ncaa pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 16.05
+  },
+  {
+   "id": "ebay:407031770630",
+   "title": "Vintage 90s NCAA Mens Red Alabama Crimson Tide Crewneck Sweatshirt Fits Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.99
+  },
+  {
+   "id": "ebay:158032375979",
+   "title": "VINTAGE Alabama Crimson Tide Sweatshirt Mens Medium Russell Athletic Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 27.99
+  },
+  {
+   "id": "ebay:137973141311",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Mens 2XL Red Crewneck Roll Tide NCAA 90s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 23.99
+  },
+  {
+   "id": "ebay:377673495513",
+   "title": "90s Alabama Crimson Tide Spellout Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 20.0
+  },
+  {
+   "id": "ebay:880092287722",
+   "title": "Alabama Crimson Tide Hoodie Men XL Heather Gray Pullover Sweatshirt Football",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.91
+  },
+  {
+   "id": "ebay:880160373570",
+   "title": "Colosseum Alabama Crimson Tide Hoodie Mens XL Gray Embroidered NCAA Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.99
+  },
+  {
+   "id": "ebay:880161181050",
+   "title": "Vintage 90s JanSport University of Alabama Crewneck Sweatshirt Men's Large Gray",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray JanSport tiny line print",
+   "price": 22.0
+  },
+  {
+   "id": "ebay:137970289107",
+   "title": "League Alabama Crimson Tide Crewneck Sweatshirt Unisex Large Heather Gray Raglan",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: modern League ALABAMA ROLL TIDE",
+   "price": 28.0
+  },
+  {
+   "id": "ebay:398408782699",
+   "title": "Champion Reverse Weave Sweatshirt Women’s Size Small Red Alabama Crimson Tide",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 24.0
+  },
+  {
+   "id": "ebay:137882621835",
+   "title": "Vintage Nike Alabama Crimson Tide Crewneck Sweatshirt - Size Small -",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 25.0
+  },
+  {
+   "id": "ebay:147679934875",
+   "title": "Alabama Crimson Tide Hoodie Sweatshirt Adult 2XL Heather Gray Gildan NCAA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.99
+  },
+  {
+   "id": "ebay:287763474038",
+   "title": "ALABAMA CRIMSON TIDE Crewneck Sweatshirt Maroon Gribble Vintage Size XL",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: maroon with seal - wrong color",
+   "price": 45.0
+  },
+  {
+   "id": "ebay:236758549687",
+   "title": "Vintage Jostens Alabama Crimson Tide Sweatshirt Made In USA Size Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 21.24
+  },
+  {
+   "id": "ebay:407393690806",
+   "title": "Vintage University of Alabama Crimson Tide Pro Weave Mens Crewneck Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 21.54
+  },
+  {
+   "id": "ebay:297637947710",
+   "title": "Alabama Crimson Tide Sweatshirt Mens Large Red NCAA Football Crewneck Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 11.5
+  },
+  {
+   "id": "ebay:236796537615",
+   "title": "Alabama Crimson Tide Sweatshirt Mens Small Gray NCAA Football League Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 20.29
+  },
+  {
+   "id": "ebay:298049740911",
+   "title": "Alabama Crimson Tide Sweatshirt Mens XL Red NCAA Football Steve & Barry's",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 11.0
+  },
+  {
+   "id": "ebay:327480569500",
+   "title": "Champion Alabama Crimson Tide Sweatshirt Mens XL White Football Helmet Graphic",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 27.43
+  },
+  {
+   "id": "ebay:860188308176",
+   "title": "Vintage Steve & Barry's Alabama Crimson Tide Red Crewneck Sweatshirt, Size M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 35.0
+  },
+  {
+   "id": "ebay:137975314278",
+   "title": "Vintage Gear for Sports Sweater Men S University of Alabama Roll Tide Fleece 90s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 36.45
+  },
+  {
+   "id": "ebay:267858664141",
+   "title": "Vintage 90s Alabama Crimson Tide Teddy Bears Spell Out College Sweatshirt Sz 2XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 200.0
+  },
+  {
+   "id": "ebay:820415185755",
+   "title": "Russell Alabama Crimson Tide Old English Font Crewneck Sweatshirt XL Vintage 90s",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 38.5
+  },
+  {
+   "id": "ebay:820414664249",
+   "title": "Vtg Nike Team Alabama Crimson Tide Center Swoosh Hoodie Small FLAWS THRASHED",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 39.99
+  },
+  {
+   "id": "ebay:257878168424",
+   "title": "VTG Alabama Pass It On Down 1990 Tour Crewneck Sweatshirt L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 32.8
+  },
+  {
+   "id": "ebay:117549560680",
+   "title": "Vintage Alabama State Russell Athletic Size XL  Red  Crewneck Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 13.0
+  },
+  {
+   "id": "ebay:147704139871",
+   "title": "Vintage 1989 Alabama Southern Star Sweatshirt L Fruit of the Loom USA Country",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 45.99
+  },
+  {
+   "id": "ebay:327483656751",
+   "title": "Vintage Alabama Crimson Tide Football Sweatshirt Crewneck XL-Made In USA Jerzees",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 39.99
+  },
+  {
+   "id": "ebay:168894168828",
+   "title": "Vintage Alabama Crimson Tide OVB Hoodie Mens Medium Red Pullover Sweater #S124",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 107.99
+  },
+  {
+   "id": "ebay:128223824446",
+   "title": "Vtg 80s Ebert Sportswear Alabama Crimson Tide Sweatshirt Mens XL Red USA Flaw",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 29.99
+  },
+  {
+   "id": "ebay:900132198068",
+   "title": "VTG Nike Team Alabama Crimson Tide 1/4 Zip Sweatshirt Red Mens Small Rugby",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 32.04
+  },
+  {
+   "id": "ebay:206734742341",
+   "title": "Alabama Spell Out Vintage Red Oak College Sweatshirt Grey Medium Vintage",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray plain arch, M",
+   "price": 24.45
+  },
+  {
+   "id": "ebay:860187384435",
+   "title": "Vintage Alabama Crimson Tide Victory Hoodie Mens M Red Logo Pullover Sporty",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 23.55
+  },
+  {
+   "id": "ebay:820413072223",
+   "title": "Vintage University Of Alabama BAMA Spellout Graphic Crewneck XL Sweatshirt USA",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red BAMA script",
+   "price": 34.67
+  },
+  {
+   "id": "ebay:840175611562",
+   "title": "Vintage Only Cotton UAB Sweatshirt Mens 2XL Navy Blue 90s University Alabama",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 31.3
+  },
+  {
+   "id": "ebay:168893396048",
+   "title": "VTG WKM Alabama Crimson Tide Crewneck Sweatshirt DYED DISTRESSED L Red USA Fair",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 35.72
+  },
+  {
+   "id": "ebay:407396284067",
+   "title": "Vintage Alabama Big A Graphic Crewneck Sweatshirt M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 21.95
+  },
+  {
+   "id": "ebay:128222624359",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Red 90s Graphic Crewneck XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 22.56
+  },
+  {
+   "id": "ebay:407396063415",
+   "title": "Vintage Russell Athletic Alabama Crimson Tide Sweatshirt Size M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 44.1
+  },
+  {
+   "id": "ebay:800977826238",
+   "title": "Vintage Country Alabama 1990s Tour Concert Sweatshirt Pullover Size Large K102",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 129.95
+  },
+  {
+   "id": "ebay:880159714776",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt M Gear For Sports Big Cotton Spellout",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 34.99
+  },
+  {
+   "id": "ebay:920194847009",
+   "title": "Nike Alabama Crimson Tide sweatshirt Mens medium Vintage center swoosh crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 45.0
+  },
+  {
+   "id": "ebay:237213222502",
+   "title": "VTG Nike Alabama Crimson Tide Sweatshirt Mens Medium Grey Y2K Fleece Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 17.95
+  },
+  {
+   "id": "ebay:336920537908",
+   "title": "90s Vintage Nutmeg Mills Alabama Crimson Tide Sweatshirt Mens XL Roll Tide USA",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 52.0
+  },
+  {
+   "id": "ebay:407394407182",
+   "title": "Vintage 90s Hanes The Pub International Deli Tuscaloosa Alabama Sweatshirt - 2XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 28.89
+  },
+  {
+   "id": "ebay:366843735377",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Mens XL White 1992 National Champions",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 54.14
+  },
+  {
+   "id": "ebay:800974871116",
+   "title": "Vintage 99 University of Alabama Crimson Tide Pullover Sweatshirt SEC Champions",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 38.69
+  },
+  {
+   "id": "ebay:800974870372",
+   "title": "Vintage University of Alabama 1/4 Zip Sweatshirt Crable Sportswear Men's XXL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 26.09
+  },
+  {
+   "id": "ebay:336920037823",
+   "title": "VTG Jerzees Alabama Crimson Tide National Champs 13-0 Crewneck Fleece L White",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 75.0
+  },
+  {
+   "id": "ebay:227635461412",
+   "title": "Thre Square Alabama Crimson Tide Gray Crewneck Sweatshirt Pullover Size XL",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray plain arch ALABAMA",
+   "price": 13.43
+  },
+  {
+   "id": "ebay:257875234062",
+   "title": "Vintage OVB Alabama Crimson Tide 1/4 Zip Sweatshirt Mens Large Crimson Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 31.99
+  },
+  {
+   "id": "ebay:860182541842",
+   "title": "Alabama Crimson Russell Athletic Sweatshirt Size Medium Gray Vintage Retro",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray Russell size M",
+   "price": 17.16
+  },
+  {
+   "id": "ebay:900126231399",
+   "title": "VTG 90s Alabama Crimson Tide M Hoodie Red NCAA Football Sweatshirt Pullover Y2K",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 26.77
+  },
+  {
+   "id": "ebay:287762785590",
+   "title": "VTG 80s 90s Magic City Classic ASU AAMU Alabama A&M Vs Alabama State Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 39.99
+  },
+  {
+   "id": "ebay:307304723674",
+   "title": "Vintage Salem Sportswear Alabama Jaycees XL White Graphic Sweatshirt 90s USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 30.0
+  },
+  {
+   "id": "ebay:267856127699",
+   "title": "Vintage 90s Alabama Crimson Tide Nutmeg College Football  Sweatshirt Mens Sz XL",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red",
+   "price": 45.0
+  },
+  {
+   "id": "ebay:198827517669",
+   "title": "Vintage 80’s University of Alabama Pocket Logo Collared Crewneck Sweatshirt XL",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray/navy colorblock collared",
+   "price": 35.0
+  },
+  {
+   "id": "ebay:287761473839",
+   "title": "Vintage Starter Sweatshirt Mens Red Excellent Alabama Embroidered Crewneck XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 35.0
+  },
+  {
+   "id": "ebay:237210002956",
+   "title": "Vintage 70s University of Alabama Crimson Tide Sweatshirt Red Mens XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 72.0
+  },
+  {
+   "id": "ebay:860179883353",
+   "title": "Vintage Alabama Crimson Tide Sweatshirt Nutmeg Locker Room XL USA Made",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: ash Nutmeg helmets/locker room print",
+   "price": 20.41
+  },
+  {
+   "id": "ebay:940124830690",
+   "title": "Champion Alabama Crimson Tide Hoodie L Gray Sweatshirt Eco Pullover Bama VTG",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 32.99
+  },
+  {
+   "id": "ebay:147699279275",
+   "title": "Alabama Crimson Tide Pullover Hoodie Mens XL  Sweatshirt Gray Y2k Vintage",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 49.88
+  },
+  {
+   "id": "ebay:206728801700",
+   "title": "Alabama Crimson Tide Est 1831 Jerzees NuBlend Gray Sweatshirt 90s S Elephant VTG",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 52.68
+  },
+  {
+   "id": "ebay:287468892833",
+   "title": "VINTAGE MV Sport Pro Weave Alabama Sweatshirt Size Large Pullover Crewneck Grey",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray MV plain arch",
+   "price": 16.79
+  },
+  {
+   "id": "ebay:800971923514",
+   "title": "Vintage 1990s Alabama Crimson Tide New Years Eve Graphic Crewneck Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: ash New Years Eve bowl print",
+   "price": 25.0
+  },
+  {
+   "id": "ebay:227588838800",
+   "title": "MENS LARGE GRAY UNIVERSITY OF ALABAMA CRIMSON TIDE TSHIRT",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 8.99
+  },
+  {
+   "id": "ebay:137973488665",
+   "title": "Vintage 80s University of Alabama White Sweatshirt 1980s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 32.0
+  },
+  {
+   "id": "ebay:376936035846",
+   "title": "Logo Athletic Alabama Crimson Tide Sweater Mens XL Gray Crewneck Pullover Logo",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray Logo Athletic arch + script A",
+   "price": 31.05
+  },
+  {
+   "id": "ebay:178459847765",
+   "title": "Vintage 90s Hanes Alabama Crimson Tide Crewneck Sweatshirt Large Distressed",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: maroon crest - wrong color",
+   "price": 29.99
+  },
+  {
+   "id": "ebay:366251768192",
+   "title": "Vintage Alabama Crimson Tide Shirt Mens Large Gray NCAA Football Ebert",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 10.0
+  },
+  {
+   "id": "ebay:267701890158",
+   "title": "University Alabama Vtg 90s L Crimson Tide Elephant Single Stitch Cotton T-Shirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 15.98
+  },
+  {
+   "id": "ebay:117502727428",
+   "title": "Vintage LeRoy Alabama Crimson Tide NCAA V Neck Sweater Youth Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 22.0
+  },
+  {
+   "id": "ebay:318615736353",
+   "title": "Vintage Valparaiso Sweatshirt Mens XL Gray NCAA College Galt Sand Crewneck 90s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 25.99
+  },
+  {
+   "id": "ebay:137962825560",
+   "title": "Alabama Crimson Tide Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red hoodie",
+   "price": 15.0
+  },
+  {
+   "id": "ebay:188457672156",
+   "title": "Vintage Princeton Tigers Sweatshirt Mens Large Gray NCAA Galt Sand USA Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 29.19
+  },
+  {
+   "id": "ebay:920180245737",
+   "title": "Vintage 90s Alabama Crimson Tide Roll Tide Gray/Red T-Shirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.9
+  },
+  {
+   "id": "ebay:227623970673",
+   "title": "Alabama Crimson Tide Hoodie Mens 2XL Gray NCAA Champion Reverse Weave Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 49.99
+  },
+  {
+   "id": "ebay:307309074904",
+   "title": "Alabama Crimson Tide NCAA Crewneck Sweatshirt in Crimson/White Colors",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 12.95
+  },
+  {
+   "id": "ebay:137973656507",
+   "title": "Russell Athletic Alabama Crimson Tide Mens Medium Red Quarter Zip Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 33.24
+  },
+  {
+   "id": "ebay:820409988947",
+   "title": "Russell Athletic Alabama Crimson Tide Sweatshirt Vest Red Mens Large Cotton",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 15.3
+  },
+  {
+   "id": "ebay:407395312056",
+   "title": "Alabama Crimson Tide Sweatshirt Hoodie Mens Medium Red NCAA Football Russell",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 20.27
+  },
+  {
+   "id": "ebay:257879030721",
+   "title": "Vintage Attitude Sportswear Alabama Blue T-Shirt L Sansegal",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 12.99
+  },
+  {
+   "id": "ebay:227639500406",
+   "title": "Vintage The University Of Alabama Shirt Mens Size Small Gray Graphic Roll Tide",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 16.39
+  },
+  {
+   "id": "ebay:407398798859",
+   "title": "Vintage 70s State of Alabama Sports Hall of Fame Ringer Graphic T-Shirt - Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 22.61
+  },
+  {
+   "id": "ebay:820415701949",
+   "title": "Shirts Inc. Vintage 1989 Gulf Shores Alabama Fish Graphic Tee Men's M White",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 29.0
+  },
+  {
+   "id": "ebay:940133086386",
+   "title": "Vintage ALABAMA Stage Hand Concert T-shirt, size XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 24.95
+  },
+  {
+   "id": "ebay:137974325643",
+   "title": "Vintage Alabama T-Shirt Medium On Tour Since 1980 Richard Southern Country Music",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.99
+  },
+  {
+   "id": "ebay:198834077009",
+   "title": "Vintage Alabama Crimson Tide Raglan Shirt Mens Large Gray Long Sleeve Infinity",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 26.0
+  },
+  {
+   "id": "ebay:820414684810",
+   "title": "Alabama Crimson Tide A Vintage Crewneck Long sleeve Tshirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 10.0
+  },
+  {
+   "id": "ebay:860188217383",
+   "title": "Vintage Harley Davidson Shirt Mens Medium Black Mobile Bay Alabama Battleship",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 29.95
+  },
+  {
+   "id": "ebay:900132534381",
+   "title": "Vintage 90s Alabama Graphic T Shirt Mens L Delta Made USA Faded Black Retro",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 22.0
+  },
+  {
+   "id": "ebay:147704126357",
+   "title": "Vintage Alabama Crimson Tide T-shirt Men's XL Center Logo Distress AS Sports",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 9.74
+  },
+  {
+   "id": "ebay:900132410740",
+   "title": "Vintage 2003 Alabama Fan Club T-Shirt Men's 2XL White Portrait T Music Band Y2K",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 19.99
+  },
+  {
+   "id": "ebay:237215745944",
+   "title": "VTG Alabama Football T-shirt Single Stitch Russell Athletic Made USA Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 5.99
+  },
+  {
+   "id": "ebay:920196956159",
+   "title": "Vintage Alabama Shirt Mens Large White June Jam IV Concert Raglan Tee USA 1985",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 79.99
+  },
+  {
+   "id": "ebay:128222890391",
+   "title": "Black 90s Alabama Grill Pigeon Forge Band Graphic T-Shirt Size L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 33.0
+  },
+  {
+   "id": "ebay:800978844298",
+   "title": "Harley Davidson Hardcore Montgomery Alabama T- Shirt 90's Vintage XXL Black",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 30.0
+  },
+  {
+   "id": "ebay:920194621314",
+   "title": "Vintage Champion Blue Bar Kids Athletic T Shirt Red Alabama GA Camp",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 20.99
+  },
+  {
+   "id": "ebay:206733192250",
+   "title": "Vintage Russell Athletic Alabama Crimson Tide \"BAMA\" T-Shirt Men's Large Red",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 14.74
+  },
+  {
+   "id": "ebay:287765875405",
+   "title": "VTG 90s Starter university of Alabama crimson tide Xl XXL USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 25.0
+  },
+  {
+   "id": "ebay:287765874655",
+   "title": "VTG Alabama Tshirt y2k crimson tide rivalry sec football Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 25.0
+  },
+  {
+   "id": "ebay:940129686209",
+   "title": "Vintage Alabama Official Fan Club Member Single Stitch TShirt XL Dbl Sided Blue",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 21.24
+  },
+  {
+   "id": "ebay:820408354922",
+   "title": "Vintage Russell Alabama Crimson Tide 2009 National Champions T-Shirt Mens XXL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 30.0
+  },
+  {
+   "id": "ebay:147701846103",
+   "title": "Vintage Starter Alabama Crimson Tide Mens Medium Red Graphic T Shirt USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 23.95
+  },
+  {
+   "id": "ebay:860183847357",
+   "title": "Vintage Bama University of Alabama Crewneck Size XXXL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 14.38
+  },
+  {
+   "id": "ebay:407394406995",
+   "title": "Vintage 80s Licensed To Party Day & Night Alabama Graphic T-Shirt USA - Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 22.61
+  },
+  {
+   "id": "ebay:920191783810",
+   "title": "Vintage Alabama Baseball Gray Crewneck Sweatshirt - Hanes Embroidered Size 2X",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 32.0
+  },
+  {
+   "id": "ebay:147700939171",
+   "title": "Vintage Y2K Alabama Crimson Tide T Shirt Mens Large Gray Soffe College Football",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 24.99
+  },
+  {
+   "id": "ebay:940127149114",
+   "title": "Vintage Alabama American Pride USA Made Tshirt Short Sleeve Men’s Size XL Purple",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 16.99
+  },
+  {
+   "id": "ebay:900126413161",
+   "title": "Gildan Mule Day Chickenfest Gordo Alabama Graphic T Shirt Mens 2XL Yellow",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 13.49
+  },
+  {
+   "id": "ebay:168890301230",
+   "title": "Alabama Football Nike Vintage T Shirt Mens Red 97 Graphic Crew Neck Short Sleeve",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 22.0
+  },
+  {
+   "id": "ebay:237211589622",
+   "title": "Vintage 90s Mens XL Faded Spell Out University of Alabama T-Shirt Red Cotton USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 26.97
+  },
+  {
+   "id": "ebay:128219543913",
+   "title": "Hanes Beefy T Vintage 1999 Alabama Auburn Football T Shirt Mens XL White",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 14.0
+  },
+  {
+   "id": "ebay:820404025660",
+   "title": "Vintage 1991 Alabama Band June Jam Teal Graphic Tee Shirt L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 41.0
+  },
+  {
+   "id": "ebay:800971624718",
+   "title": "Vintage University Of Alabama UA Crimson Tide Shirt Size XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 15.0
+  },
+  {
+   "id": "ebay:940125617347",
+   "title": "Vintage Alabama Crimson Tide Nutmeg Mills Single Stitch T Shirt XL Made USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 39.99
+  },
+  {
+   "id": "ebay:237210069321",
+   "title": "Vintage 80s Alabama Band Shirt 1982 Mountain Music Tour Single Stitch Rock T XS",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 50.0
+  },
+  {
+   "id": "ebay:840168261422",
+   "title": "Vintage Pannill Hanes Alabama Sweatshirt Womens Large Gray Elephant Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 48.99
+  },
+  {
+   "id": "ebay:840165644297",
+   "title": "Vintage Alabama Shirt Mens XL Black Dancin On The Boulevard Tour 90s Band",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title/thumb screen (red/white/tee/hoodie/2XL/M/S/band merch or other school)",
+   "price": 28.43
+  },
+  {
+   "id": "poshmark:6b0c10d77b1a828348c29b59",
+   "title": "Vintage Alabama Crimson Tide JanSport Gray Pullover Hoodie XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b1f811b7e50025d7af52b",
+   "title": "Vintage 80s Tennessee Vols Football Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b1e1ba81f93ecc90ba4c7",
+   "title": "Vintage 80s Tennessee Volunteers Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0a37eb6b7a0eaf36ee0b40",
+   "title": "Russell Athletic Sweatshirt Mens S Green Good UAB Alumni Crewneck Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09dca9fa43c1eb39946484",
+   "title": "Alabama Million Dollar Band 2010 BCS National Championship Sweatshirt Gray L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b08bcd072e624e62d4e319e",
+   "title": "Vintage Starter Sweatshirt Mens Red Excellent Alabama Embroidered Crewneck XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b08ba931a166d55ab913326",
+   "title": "Vintage 90s Auburn University Tigers Plaid Crest Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b08b8f0d78df187c637d952",
+   "title": "Vintage 90s Auburn Tigers crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0aeafc88963f52e43d8ee1",
+   "title": "Alabama Crimson Tide Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: ash XL cartoon elephant print"
+  },
+  {
+   "id": "poshmark:6b0b883c32f934588c14851a",
+   "title": "Mens Alabama Crewneck Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red S"
+  },
+  {
+   "id": "poshmark:6b09044117a3c4c3ccfbd294",
+   "title": "Alabama Football Crewneck Sweatshirt Black",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b1d77106eeb7967a319ae",
+   "title": "Vintage 90s Alabama Crimson Tide Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray plain arch, M"
+  },
+  {
+   "id": "poshmark:6b0c652278e01d853dde6a51",
+   "title": "Vintage 80s University of Alabama White Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0c8aee07102176bec7ea88",
+   "title": "Mens L Gray University of San Diego Alumni Crewneck Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b5f6905ce573c97185b06",
+   "title": "Hogwarts Alumni Graphic",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09feec24cc87a9e6889390",
+   "title": "MV Sport Gray Crewneck Sweatshirt with Orange Auburn Alumni Logo",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09c261fa43c1162d843674",
+   "title": "Vintage Jansport Crew Wisconsin UW Alumni Crewneck Sweatshirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b72127fd46afc56485c5d",
+   "title": "Vintage Alabama Big A Graphic Crewneck Sweatshirt M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0bdda3352b3a9fc79cc5b5",
+   "title": "Vintage 90s Alabama Crimson Tide Basketball Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0903df1b53fe3a982390bf",
+   "title": "Alabama Sweatshirt with Crimson Football Character Ash Gray",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: modern Peanuts repro, size Various"
+  },
+  {
+   "id": "poshmark:6b0d27d93738539823b96307",
+   "title": "VTG Alabama Sweatshirt Mens L Gray 90s Made in USA Crewneck Crimson Tide",
+   "verdict": "live-cousin",
+   "why": "2026-11-30: Poshmark copy of eBay 840084596007 (ash laurel-crest L), $49 here vs $41.65 on eBay - not carded separately",
+   "price": 49.0
+  },
+  {
+   "id": "poshmark:6b0ce8018091ef212b4eec08",
+   "title": "Vintage 1984 Rare Alabama Crimson Tide knit college crewneck Cliff Engle sweater",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0c8b6e221dcb69e3d12dba",
+   "title": "vintageY2K crimson red University of Alabama arched spellout crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0c74258b21c862744b4b9c",
+   "title": "Vintage 90s Russell Athletic Alabama Crimson Tide Crewneck Sweatshirt Size L",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red"
+  },
+  {
+   "id": "poshmark:6b0c56d2d78df1526ffb3473",
+   "title": "Vintage 1997 Alabama Crimson Tide Outback Bowl Sweatshirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0bdbb93ae6c1e35178abe0",
+   "title": "Vintage 90s Auburn Tigers crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0bb6d14985e899a4d57a02",
+   "title": "Vintage 90s JanSport University of Alabama Crewneck Sweatshirt Mens Large Gray",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0a47394dfc817859af7081",
+   "title": "80s University Of Alabama Vintage Pull Over Sweater Mens Size XL Bamajammin",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0a2aada6e36a0c9b303c84",
+   "title": "Vintage UAB Balzers Crewneck Sweatshirt Adult XL 90s Sweater Embroidered",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09f0cf41ae66a060031147",
+   "title": "ALABAMA CRIMSON TIDE Crewneck Sweatshirt Maroon Gribble Vintage Size XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09d4b7d48e7e404462b08e",
+   "title": "Morgan Wallen Sand In My Boots 2025 Festival TShirt Mens 3XL Crewneck Cream",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0904a0b552235c2f4843b4",
+   "title": "Alabama Vintage Crewneck Tee Charcoal with Crimson Logo",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b08dfa4394505a9fcf997e0",
+   "title": "Vintage South Alabama Jaguars Cliff Engle Sweater Men Large 80s 1984 Red USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b08d42dcf8005ad09a6f0fa",
+   "title": "Vintage 80s University of Alabama Pocket Logo Collared Crewneck Sweatshirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0881c3f314c2d75b56d7fe",
+   "title": "Vintage Pannill Hanes Alabama Sweatshirt Womens Large Gray Elephant Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0d7fd2253621cf529973f3",
+   "title": "VTG University South Alabama Sweatshirt Mens L Tan Jaguars Paw Print Made In USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0ca4251e28d3067d12864b",
+   "title": "RARE Vintage University of Alabama Crimson Tide College Football Snapback Hat",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0c9a95352b3a2b7ff85b6c",
+   "title": "Vintage Starter Alabama Crimson Tide Sweatshirt Embroidered Logo Size Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0c3374a5cc54a4cb2ae3e3",
+   "title": "Russell Athletic UAB Blazers Gold Tag 70s Vintage Heather Grey Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b98f00b34bba2b7d7e68c",
+   "title": "Vintage 90s Lee Sport Alabama Crimson Tide Sweatshirt Mens XL Striped",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: maroon striped"
+  },
+  {
+   "id": "poshmark:6b0b63f67e9749e6f9c58e42",
+   "title": "Camerons Gear Mardi Gras Mobile Alabama Unisex Hoodie XL Purple Gold Jester",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b1eb9e15c915a01936b62",
+   "title": "Vintage 90s Jerzees Tennessee Vols Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b143900a65ae104c5ef4d",
+   "title": "Dodger Alabama Sweatshirt Mens Large Gray Vintage 90s Made in USA Pullover",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray plain arch ALABAMA"
+  },
+  {
+   "id": "poshmark:6b0ab64237ab17a1b28b7e89",
+   "title": "Vintage Duke Blue Devils Sweatshirt Mens Medium Gray NCAA Russell Athletic 90s",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09e7a4731a09454e559d33",
+   "title": "Colosseum Womens Red and Pink Hoodie",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09dd096b7a0e9982b93795",
+   "title": "Vintage Alabama Crimson Tide Glass Ball Ornament 3 Sports Collectors Series",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09aabcf42df634f814cfe5",
+   "title": "Vintage 90s Signal Sports Alabama Crimson Tide Pullover Sweatshirt Unisex L NCAA",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: maroon"
+  },
+  {
+   "id": "poshmark:6b0965923cc117ca313519bc",
+   "title": "Vintage Russell Athletic Alabama Crimson Tide Sweatshirt Size M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b08c30cd721de959183ec9d",
+   "title": "Knights Apparel Alabama Crimson Tide Hoodie L Mens Red Full Zip Fleece Jacket",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b07c838d0e9332da736f183",
+   "title": "Vintage Alabama Crimson Tide Pullover Hoodie Sz M Russell Athletic",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b079d36394505b875a68ad0",
+   "title": "Vintage 90s Alabama Crimson Tide Sweatshirt Mens XL Jerzees USA Black",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b072f291a24d0f99f7895b5",
+   "title": "Americas Finest Vintage Mardi Gras Sweatshirt XL White Mobile Alabama Masks USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b06f2c2014ea34c5bc2a859",
+   "title": "Vintage Alabama Crimson Tide Artex Sweatshirt XL USA Made V Neck",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red V-neck"
+  },
+  {
+   "id": "poshmark:6b0cd54f6841473d99447357",
+   "title": "University Of Alabama Sweatshirt Mens XL Purple NCAA Football Russell",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b091ab93cc1172fcf1ee45f",
+   "title": "Vintage Salem Sportswear Alabama Jaycees XL White Graphic Sweatshirt 90s USA",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0ae5ce28951ff619e15ba5",
+   "title": "Alabama Crimson Tide Sweatshirt",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: gray small script A chest logo"
+  },
+  {
+   "id": "poshmark:6b09cffd046d1fc55e8896a4",
+   "title": "Alabama Red Hooded Sweatshirt Unbranded",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b09169256502b8bfda29bd8",
+   "title": "Alabama Crimson Tide Red Hooded Pullover Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0a3a2b9c93e01b00817b01",
+   "title": "Gray Crewneck Women Sweatshirt with Alabama Red Accent",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: charcoal womens modern"
+  },
+  {
+   "id": "poshmark:6b0bc3a3de48837f5fb228b9",
+   "title": "Lee Crimson Red Alabama Crimson Tide Crewneck Sweatshirt",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0b994305ce573c971b5cbd",
+   "title": "Alabama Crimson Tide Red Crewneck Sweatshirt College Logo",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "poshmark:6b0c5a36a5cc548ee2413c4f",
+   "title": "Nike Alpha Lip Protector Mouth Guard Football ALABAMA CRIMSON TIDE NEW SEALED",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:170416195",
+   "title": "midwife gift magnets baby position fridge  or pinback badge or flatback 10 set 1 inch size",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:206597043",
+   "title": "KIDS Cape - Luchador Azul - Blue Mexican Wrestler - Green Cape",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:656116407",
+   "title": "Pet Portrait From Photo: Personalized Cookie Cutter",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:729613914",
+   "title": "Custom pet portrait dog Felted Sculpture Dog Lover Gift felt memorial miniature pet",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:1089961052",
+   "title": "Tailors Clapper",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:1476076767",
+   "title": "University of Alabama Pennant Charm for Bracelet - \" 'Bama #1 \"",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:1694350589",
+   "title": "Vintage 1980s Clothing University of Alabama Crimson Tide Football Men Size XXS Big Al Log",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:1814108271",
+   "title": "Personalized Walnut Wood Book Stand: Adjustable Recipe Holder",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4628079826",
+   "title": "Vintage Auburn University Orange Sweatshirt XLarge Auburn AU Embroidery Spell Out Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4611183089",
+   "title": "Howard University Sweatshirt -  Black & Scholared brand - HBCU - Washington DC - Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4621802212",
+   "title": "STARTER Alabama Crimson Tide fleece mens medium crimson red quarter zip pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4627284820",
+   "title": "Hanes Sweatshirt Mens Size XL Sage Green Monroeville Alabama Graphic Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4580342937",
+   "title": "Vintage 90s The Good The Bad The Ugly T-Shirt, Alumni College Tennessee Florida Alabama Ga",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4622207484",
+   "title": "Alabama Crimson Tide Crewneck Sweatshirt NUTMEG Mills Vintage 80s Small University",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red/gray colorblock, S"
+  },
+  {
+   "id": "etsy:4623234902",
+   "title": "Alabama Crimson Tide Big Al Mascot Plush Elephant Furrytails Official Licensed",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4625433757",
+   "title": "90s Syracuse University Hoodie L Embroidered Patch Snap Drawstring Waist Vintage Russell A",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4625804477",
+   "title": "Vintage 1980s Pitt Sweatshirt, University of Pittsburgh Short Sleeve V Neck, Princeton Spo",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4606500396",
+   "title": "Vintage 1990s Iowa State ISU Football Collegiate Crewneck Men's 2XL / NCAA Sweatshirt / Sp",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4619842817",
+   "title": "Vintage University of Alabama Belt Buckle | Crimson Tide Collectible | Alabama Crimson Tid",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4605724222",
+   "title": "Vintage 70s University Of Alabama Crimson Tide Windbreaker Jacket Football VTG L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4619092493",
+   "title": "Vintage 90s Starter University Of Minnesota Henley Sweatshirt – Faded Maroon – Embroidered",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4625155250",
+   "title": "1990s Alabama Crimson Tide Crewneck Sweatshirt | XL",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red"
+  },
+  {
+   "id": "etsy:4529600338",
+   "title": "Vintage Alabama Crimson Tide Vs Auburn Tigers Sweatshirt Large Iron Bowl 1990 University C",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: ash Iron Bowl cartoon print"
+  },
+  {
+   "id": "etsy:4625945011",
+   "title": "Vintage 2000s Russell Athletic/ Alabama Crimson Tide NCAA Sweatshirt/ size L",
+   "verdict": "off-target",
+   "why": "2026-11-30: grid-eyeballed: red short sleeve"
+  },
+  {
+   "id": "etsy:4616782770",
+   "title": "Vintage 90s Arkansas State Indians Red Wolves Denim Pullover",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4625653500",
+   "title": "Vintage Alabama Crimson Tide Crewneck Sweatshirt 2X Red",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "etsy:4619147817",
+   "title": "Vintage 90s Distressed University Of Hawaii by Russell Athletic Sweatshirt Hawaii Crewneck",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m69958188813",
+   "title": "Vintage University of Alabama Crimson Tide Sweatshirt XL - Starter",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: enlarged: red"
+  },
+  {
+   "id": "mercari:m21395437595",
+   "title": "Alabama Million Dollar Band 2010 BCS National Championship Sweatshirt Gray L",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m26635319945",
+   "title": "Vintage 90s Alabama Crimson tide sweatshirt - Logo Athletic",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: enlarged: maroon"
+  },
+  {
+   "id": "mercari:m41321797363",
+   "title": "' Alabama Crimson Tide BAMA Sweatshirt Men's 2XL White Fleece Crewneck - 47 Bran",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m96280604356",
+   "title": "Alabama Alumni Crimson Tide Crewneck Sweatshirt Mens Medium NEW MSRP 58 - Champi",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: enlarged: red Champion ALABAMA ALUMNI (modern), M"
+  },
+  {
+   "id": "mercari:m60575264278",
+   "title": "NWT Alabama Crimson Tide Alumni Crewneck Sweatshirt Mens Medium Red - Champion",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m33881673808",
+   "title": "Vintage J. America Alabama Crimson Tide Pullover Hoodie",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m87381354362",
+   "title": "SKU 1512 Alabama Alumni Crewneck Sweatshirt - Champion",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: enlarged: red Champion ALABAMA ALUMNI (modern)"
+  },
+  {
+   "id": "mercari:m41679762324",
+   "title": "Alabama Quilted Sweatshirt Womens M Gray NWT Roll Tide SEC Gameday Gift - Columb",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m22652874035",
+   "title": "Alabama Quilted Sweatshirt Womens L Gray NWT Roll Tide SEC Gameday Gift - Columb",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m21926699242",
+   "title": "Alabama State University Hornets Chenille Sweatshirt Mens Large Black Grey HBCU",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m43728658695",
+   "title": "Eco University of Montevallo Crewneck Sweatshirt Mens L Charcoal Grey - Champion",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m21380014548",
+   "title": "NCAA Alabama sweatshirt - J. America",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: enlarged: pink"
+  },
+  {
+   "id": "mercari:m50549806012",
+   "title": "Alabama Crewneck - E5",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: enlarged: red"
+  },
+  {
+   "id": "mercari:m53908189211",
+   "title": "Vtg 80s Ebert Sportswear Alabama Crimson Tide Sweatshirt Mens XL Red USA Flaw",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m80922493571",
+   "title": "vintage/Y2K crimson red University of Alabama arched spell-out crewneck - Gildan",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "mercari:m81089027293",
+   "title": "UAB Blazers Gold Tag 70s Vintage Heather Grey Sweatshirt Small - Russell Athleti",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: title screen"
+  },
+  {
+   "id": "alabamavtg:11182675591308",
+   "title": "Alabama X Carhartt Brown Chore Jacket Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11182670446732",
+   "title": "Alabama X Carhartt Brown Chore Jacket XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11182633549964",
+   "title": "Alabama Team Issued Heavy Wool Crimson/White Players Jacket Oversized Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168578601100",
+   "title": "Alabama X Carhartt Camouflage Zip Up Hoodie Sweatshirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168565461132",
+   "title": "1992 National Champs Striped Crewneck Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168549798028",
+   "title": "Vintage Alabama X Chalk Line Fanimation Rare Crewneck Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168510050444",
+   "title": "Alabama X Champion Crimson Quarter Zip Windbreaker XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168495337612",
+   "title": "1980s Chalk Line X Alabama Red Coaches Jacket Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168482721932",
+   "title": "Vintage Alabama X Hanes Crimson T-Shirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168460308620",
+   "title": "Vintage Alabama X Russell Crimson Spellout Hoodie Sweatshirt Boxy XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168408502412",
+   "title": "Vintage Alabama Embroidered Grey Crewneck Sweatshirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168333594764",
+   "title": "Vintage Alabama X Russell Grey Crewneck Sweatshirt Boxy Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168287096972",
+   "title": "Alabama X Nike #14 White Football Jersey Youth Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11168234111116",
+   "title": "Alabama X Champion Grey Spellout Reverse Weave Sweatshirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11167097553036",
+   "title": "Alabama X GIII Crimson Jacket Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11167029166220",
+   "title": "Vintage Alabama X Majestic Crimson Polo Shirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11166619336844",
+   "title": "Alabama X Nike #3 Crimson Football Jersey Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11166561534092",
+   "title": "Alabama Basketball X Nike Tech Team Issued Crimson Jacket Women's Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11166479876236",
+   "title": "Vintage Alabama X A|S Sports Crimson T-Shirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11166184308876",
+   "title": "Vintage Alabama X Russell Spellout Crimson Hoodie Sweatshirt Boxy XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11166058872972",
+   "title": "1970s Champion Snoopy X Bama Crewneck Sweatshirt Youth S/M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11165919772812",
+   "title": "Vintage Alabama X Red Oak Crimson Jacket XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11165541236876",
+   "title": "Vintage Bama Spellout Grey Crewneck Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11165276700812",
+   "title": "1992 National Champs Cropped T-Shirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11165176889484",
+   "title": "Alabama Crimson Windbreaker Pullover Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164623077516",
+   "title": "Vintage Alabama X Red Oak Crimson Windbreaker Pullover Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164575957132",
+   "title": "Vintage Alabama X GIII Grey/Crimson Windbreaker Pullover S/M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164544204940",
+   "title": "1970s Alabama X Russell Grey Bomber Windbreaker Jacket XS",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164432040076",
+   "title": "Vintage Alabama Crimson T-Shirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164335243404",
+   "title": "2009 SEC Baseball Tournament T-Shirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164271476876",
+   "title": "Vintage Alabama X Russell Grey/Crimson Hoodie Sweatshirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11164139421836",
+   "title": "Alabama X Champion Reverse Weave Grey Crewneck Sweatshirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11163393327244",
+   "title": "Vintage Alabama X Starter Puffer Jacket Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160438538380",
+   "title": "1997 Outback Bowl Grey Crewneck Sweatshirt Boxy XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160413438092",
+   "title": "Vintage Alabama X Logo 7 Grey Crewneck Sweatshirt Boxy Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160398397580",
+   "title": "Vintage Alabama X Logo 7 Windbreaker Jacket Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160368251020",
+   "title": "Vintage Alabama X Swingster Crimson Bomber Jacket Boxy L/XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160333844620",
+   "title": "Vintage Alabama X Galt Sand Heavy Crewneck Sweatshirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160312938636",
+   "title": "Alabama X Starter Crimson/Grey Fleece Pullover S/M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160283775116",
+   "title": "Vintage Alabama X Logo 7 Puffer Jacket XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160266670220",
+   "title": "1980s Alabama Crimson Puffer Jacket L/XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160238817420",
+   "title": "Vintage Alabama X Nike Crimson Puffer Jacket Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160221810828",
+   "title": "Vintage Alabama X Starter Black Puffer Jacket Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160207196300",
+   "title": "Vintage Alabama Crimson Graphic Crewneck Sweatshirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160191238284",
+   "title": "Vintage Alabama X Pro Player Crimson Quarter Zip Pullover Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160162402444",
+   "title": "Alabama X Nike Houndstooth Hoodie Boxy Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160140251276",
+   "title": "Vintage Alabama X Jones & Mitchell Grey Hoodie Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160114659468",
+   "title": "Vintage Alabama X Starter Puffer Jacket XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160092475532",
+   "title": "Alabama X 58 Sports Crimson/Grey Windbreaker Quarter Zip XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160072421516",
+   "title": "1999 Orange Bowl Crimson Crewneck Sweatshirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160054268044",
+   "title": "Nike X Alabama Team Issued Crimson/Charcoal Windbreaker XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160035164300",
+   "title": "Nike X Alabama Team Issued Crimson/Charcoal Hoodie Boxy Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11160013144204",
+   "title": "Vintage Alabama Crimson Heavy Hoodie Sweatshirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159987683468",
+   "title": "Vintage Iron Bowl White Gildan T-Shirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159928275084",
+   "title": "Vintage Alabama Long Sleeve Shirt Youth Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159868342412",
+   "title": "Vintage Alabama Dad X Jerzees Crewneck Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159820075148",
+   "title": "Nike X Alabama Team Issued Crimson Lightweight Pullover XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159772332172",
+   "title": "Nike X Alabama Team Issued Black Ops 6 Call of Duty Black Hoodie Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159705714828",
+   "title": "Nike X Alabama Team Issued Half Zip Pullover XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159645094028",
+   "title": "Alabama X Nike #3 Football Jersey Medium With Patch",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159602102412",
+   "title": "Alabama X Colosseum Hockey Jersey Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159467425932",
+   "title": "Nike X Alabama Team Issued Half Zip Pullover Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159452024972",
+   "title": "Nike X Alabama Team Issued Half Zip Pullover Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159378657420",
+   "title": "1992 National Champs X Lee Sport White Crewneck Sweatshirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159346905228",
+   "title": "Vintage Big Al Teddy Bear White Crewneck Sweatshirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159319707788",
+   "title": "Vintage Alabama X Hanes Crimson Crewneck Sweatshirt Boxy S/M",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159287234700",
+   "title": "Alabama X Russell Crimson Windbreaker Jacket XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159265968268",
+   "title": "Vintage Alabama Baseball X Russell Team Issued Jersey Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159229464716",
+   "title": "Vintage Alabama X Jerzees Crimson Graphic T-Shirt Large",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159178379404",
+   "title": "Nike X Alabama Team Issued Polo Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159154524300",
+   "title": "Vintage Alabama X Starter Crimson T-Shirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159125164172",
+   "title": "Vintage Alabama X Signal #5 Crimson Football Jersey XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159078961292",
+   "title": "Nike X Alabama Team Issued Crimson Crewneck XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11159010705548",
+   "title": "1970's Alabama #77 Crimson Football Jersey Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11158940614796",
+   "title": "Nike X Alabama #3 Crimson Football Jersey Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11158847225996",
+   "title": "Vintage University of Alabama Law Crimson Heavy Crewneck Sweatshirt XL",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11158795092108",
+   "title": "Vintage Alabama X Red Oak Grey Crewneck Sweatshirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11158745219212",
+   "title": "Alabama X NCAA 2000's Zip Up Crimson Hoodie Sweatshirt Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11158673817740",
+   "title": "1990 Iron Bowl White Crewneck Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11158547824780",
+   "title": "1991-92 Iron Bowl White Crewneck Sweatshirt Boxy Medium",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "alabamavtg:11042853421196",
+   "title": "Vintage Alabama X Russell Crest Grey Crewneck Sweatshirt Small",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: products.json sweep: not an available gray L/XL crew in the print family"
+  },
+  {
+   "id": "depop:emgya_376-alabama-crimson-tide-red-crewneck-4b0c",
+   "title": "emgya_376-alabama-crimson-tide-red-crewneck-4b0c",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:replaythre3ds-alabama-pressbox-cotton-corduroy-sweatshirt-4406",
+   "title": "replaythre3ds-alabama-pressbox-cotton-corduroy-sweatshirt-4406",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: black/navy"
+  },
+  {
+   "id": "depop:lybae_bak-champion-alabama-crimson-tide-red-f9f5",
+   "title": "lybae_bak-champion-alabama-crimson-tide-red-f9f5",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:lararanaimm-red-alabama-crewneck-sweatshirt-college-f3c7",
+   "title": "lararanaimm-red-alabama-crewneck-sweatshirt-college-f3c7",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:ksndalkp-vintage-steve-barrys-alabama-ca01",
+   "title": "ksndalkp-vintage-steve-barrys-alabama-ca01",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:sjumptownvntg-alabama-national-alumni-association-tee-172f",
+   "title": "sjumptownvntg-alabama-national-alumni-association-tee-172f",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: card alt text: white tee"
+  },
+  {
+   "id": "depop:me3irodd-red-alabama-crewneck-sweatshirt-with-7fde",
+   "title": "me3irodd-red-alabama-crewneck-sweatshirt-with-7fde",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:torirose_s4-champion-alabama-crimson-tide-crewneck-7de6",
+   "title": "torirose_s4-champion-alabama-crimson-tide-crewneck-7de6",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:sawyergini-vintage-alabama-crimson-tide-crewneck-06cf",
+   "title": "sawyergini-vintage-alabama-crimson-tide-crewneck-06cf",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "depop:rhettswardvobe-alabama-crimson-tide-mens-lacrosse-b566",
+   "title": "rhettswardvobe-alabama-crimson-tide-mens-lacrosse-b566",
+   "verdict": "off-target-title",
+   "why": "2026-11-30: card alt text: jacket"
+  },
+  {
+   "id": "depop:dunc1895-vintage-90s-alabama-crimson-tide-73bc",
+   "title": "dunc1895-vintage-90s-alabama-crimson-tide-73bc",
+   "verdict": "off-target-color",
+   "why": "2026-11-30: card alt text: red"
+  },
+  {
+   "id": "grailed:113630307",
+   "title": "Grailed \"alabama sweatshirt\" result",
+   "verdict": "off-target",
+   "why": "2026-11-30: 80s pocket-logo collared colorblock"
+  },
+  {
+   "id": "grailed:113725986",
+   "title": "Grailed \"alabama sweatshirt\" result",
+   "verdict": "off-target",
+   "why": "2026-11-30: red Russell Old English XL"
+  },
+  {
+   "id": "grailed:113824622",
+   "title": "Grailed \"alabama sweatshirt\" result",
+   "verdict": "off-target",
+   "why": "2026-11-30: opened: ash Jerzees helmet print, XXL"
+  },
+  {
+   "id": "grailed:113870883",
+   "title": "Grailed \"alabama sweatshirt\" result",
+   "verdict": "off-target",
+   "why": "2026-11-30: Nike hoodie"
+  },
+  {
+   "id": "grailed:113917734",
+   "title": "Grailed \"alabama sweatshirt\" result",
+   "verdict": "off-target",
+   "why": "2026-11-30: Champion script A, M"
+  },
+  {
+   "id": "fb:1102022649416348",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:998602516634538",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1091503230465239",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1180306401016404",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1706234464547799",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1590723219738712",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1610766290778325",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1164904235874972",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1818937142860247",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1146836574428269",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:2986743505003968",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1194034126527619",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1108920735168191",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1896218671546651",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: opened: Pannill gray womens L, cartoon football elephant beside vertical ALABAMA, $45 - not the print family"
+  },
+  {
+   "id": "fb:1503985605208161",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1641605220750999",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1036757846085199",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1341160438080226",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1049945854594111",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1850232156020212",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1687494622926495",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1960625037979052",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: opened: red Red Oak BAMA script-A L, $25"
+  },
+  {
+   "id": "fb:1858084145217975",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:1531390892145030",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:2340617546687558",
+   "title": "FB \"vintage alabama sweatshirt\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: Christmas sweaters, reds, other schools - none in the print family"
+  },
+  {
+   "id": "fb:4099578763676576",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1756802112199587",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:2180234199273208",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1687762049650588",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1047237724768649",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1163588386358291",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1041805475222550",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1817137862902161",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:842459368862146",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1076754045399574",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:3560089884172692",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1203860192303154",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1708743580185661",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:2921346091536516",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:4500294086887827",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1904300667218067",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:29341726542152709",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:2300063800722926",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1117085780718159",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1725452715667161",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1702179604808851",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1548897553765627",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:29486073877661646",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1809082613626916",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1087299301051528",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:1084461497664200",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "fb:2146183452971421",
+   "title": "FB \"alabama crimson tide vintage crewneck\" shipping result",
+   "verdict": "off-target",
+   "why": "2026-11-30: FB grid screened by title + screenshot: reds, tees, knits, Christmas sweaters; grays were script-A, Looney Tunes, a striped-sleeve tee - none in the print family"
+  },
+  {
+   "id": "sweep-2026-11-30",
+   "title": "sweep marker",
+   "verdict": "sweep-marker",
+   "why": "2026-11-30: eBay 7q via same-origin fetch (127 unseen; 24 grid-eyeballed, 1 opened), Etsy 3q by navigation (27 unseen, 4 grid), Poshmark 4q x2 dept via fetch (62 unseen, 12 grid), Mercari 2q in-app (17 unseen, 6 enlarged), Depop 1q (11 unseen, all red/black by alt text), Grailed 1q (5 unseen, 1 opened), AlabamaVTG products.json 487 (81 unseen, no available gray L/XL crew in family), Facebook 2 shipping queries radius=805 via claude-in-chrome (25+27 unseen, 2 opened), web index 2q (0 new). FB local-pickup Alabama sweep not run (profile location New Haven CT). 0 exact, 0 new cousins. Dead: eBay raglan elephant-A L 366833084543 (ended Nov 29), eBay FOTL laurel elephant-A XL 860143149683 (sold Nov 28), eBay Russell seal-in-A XL 237113377325 (sold Nov 26), Poshmark striped arch-seal XL (removed), Poshmark Delta charcoal L (sold), Mercari Hanes Beefy XL m13404548397 (410 again). Price move: eBay Lee Sport L 960077349003 $34.99->$31.49. Other 16 eBay cards, 4 Etsy, 3 Poshmark, 3 Mercari, 2 Grailed (liveness only, price not re-read), AlabamaVTG Jerzees L ($50), Homefield (S-4XL in stock $68) and FB Champion L ($35) re-verified live."
   }
  ]
 }
