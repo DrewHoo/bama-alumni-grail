@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-03",
  "target": {
   "graphic": "Straight-set serif ALABAMA (charcoal-heather fill, crimson outline) + circular University of Alabama seal rising behind letters + charcoal ALUMNI ribbon banner below",
   "color": "MUST be a shade of gray. Ash / light heather ideal; charcoal viable. Hard pass on red/crimson, white, cream/ivory, oatmeal, sand/tan, black — color is gated before graphic.",
@@ -34,7 +34,7 @@
    "facebook-marketplace (shipping 500mi + local Alabama pickup)"
   ],
   "blocked": [],
-  "notes": "Facebook Marketplace unblocked 2026-08-30 when Drew signed the Chrome profile into Facebook. FB relevance collapses under sortBy=creation_time_descend — use default (suggested) sort, and sweep local pickup separately from shipping. | 2026-08-31: FB image srcs are unreadable from JS (blocked) — screenshot the results grid instead. Etsy/eBay/Depop/Grailed/Poshmark grids are best eyeballed by injecting a labeled <img> grid into a live marketplace tab (file:// previews render as static snapshots and never load images). | 2026-09-03: Mercari DID render in the in-app Claude Browser this run (item titles live in the card <img alt>, not the anchor text) — the 'real Chrome only' note is no longer absolute. Facebook was the only blocked channel. Verify eBay liveness with the JSON-LD schema.org availability string, NOT innerText phrase matching — eBay's inline scripts contain both 'This listing has ended' and 'Buy It Now' on every page and produce false positives either way. | 2026-09-07: Mercari, Depop, Grailed, Poshmark and Etsy all rendered fine in the in-app Claude Browser; only Facebook was blocked (extension offline). Image-grid eyeballing must render at scrollY 0 in ONE viewport - the in-app pane does not paint below the fold and returns blank screenshots, and computer{action:'zoom'} region-cropping is not supported there, so magnify by rendering a single <img> oversized inside an overflow:hidden div instead. Search-result thumbnails desaturate: etsy:4538672718 read gray in the grid and is maroon at full size. eBay liveness via a cross-origin fetch of the item page + regex on the JSON-LD availability string works and is cheap - seven ids in one call. | 2026-09-10: eBay, Etsy, Poshmark, Mercari, Depop, Grailed and the AlabamaVTG products.json sweep all rendered in the in-app Claude Browser; only Facebook was blocked. Two gotchas re-confirmed: (a) an injected extractor function does NOT survive navigation, so inline the whole extractor in every javascript_tool call rather than stashing it on window; (b) Etsy listing pages cannot be read by cross-origin fetch (returns an ~800-byte stub) - navigate to the listing to check liveness, while eBay JSON-LD availability via cross-origin fetch works fine and checked five ids in one call. eBay 318838769762 went OutOfStock three days after listing, so the correct blank at ~$18 sells inside a week: sweep newest-first more often than twice weekly. | 2026-09-14: FACEBOOK UNBLOCKED for the first time since Aug 30 - the claude-in-chrome extension reported one connected local browser and the Chrome profile was still signed in to Facebook, so shipping (radius=805) and local-pickup (radius=161) both swept clean. Two FB gotchas: (a) a /marketplace/search URL without an explicit radius silently collapses to the profile's home city within 60 mi and returns 'No listings found' even for queries that have hits - always pass radius; (b) the empty-state copy keeps saying 'within 60 miles' even after the radius filter visibly updates, so trust the filter rail, not the message. Also: an Etsy search URL with &order=date_desc can return a hard zero for a query that returns 64 results without it - drop the sort before concluding a term is dead. All ten channels rendered in the in-app Claude Browser except Facebook, which needs real Chrome. | 2026-09-17: eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG and Facebook (both shipping radius=805 and local pickup radius=161) all swept - zero blocked channels for the second run running. Three gotchas worth keeping: (a) a cross-origin fetch of an eBay item page only works from a tab whose origin IS ebay.com - the same call from a grailed.com tab throws on every id, so navigate to an eBay page before batch-checking liveness; (b) Depop search thumbnails come back as blurry lazy-load placeholders and the P0.jpg full-size variant 404s, so judge Depop off the card alt text (it states color and gender) or open the listing, never off the grid image; (c) the in-app pane needs ~3-4s after injecting an image grid before the screenshot has pixels in it - screenshotting immediately returns labels on white. | 2026-09-21: eBay/Etsy/Poshmark/Mercari/Depop/Grailed/AlabamaVTG all rendered in the in-app Claude Browser. Facebook is signed in and sweepable for SHIPPING, but the account's Marketplace location is set to Hamden CT - the /marketplace/birmingham/ slug resolves to Birmingham UK and /marketplace/tuscaloosa/ silently falls back to Hamden, so the Alabama LOCAL-PICKUP sweep is not reachable by URL. Changing it means editing the account's location setting, which this run did not do. FB search-grid JS extraction returns {} (blocked) - use find{query} to get a ref and click through for ids, and read tiles off a full-resolution screenshot, not a 0.6 scale one. eBay liveness via cross-origin fetch only works from an ebay.com origin tab; curl is blocked outright. | 2026-09-24: all channels swept (eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG, FB shipping via Chrome, web index); zero blocked. eBay _ipg=120 pulls ~500 unseen older ids across six queries because previous runs only logged opened listings - filter by title regex (gray/seal/russell/jerzees, drop tees/hoodies/2XL) before eyeballing. Homefield's product .js endpoint (/products/<handle>.js) answers cross-origin and gives per-variant availability in one call. FB 'vintage alabama alumni sweatshirt' returned zero with shipping radius 805; the broader 'vintage alabama sweatshirt' is the useful FB query. | 2026-09-28: all channels swept (eBay 6 queries incl. 'russell alabama sweatshirt', Etsy x2, Poshmark x2, Mercari x2, Depop, Grailed, AlabamaVTG 557 products, FB shipping via Chrome, web index); zero blocked. Poshmark search-card images lazy-load blank and JSON-LD isn't present on listing HTML via fetch — use og:image from a same-origin fetch of each listing instead. Poshmark 'vintage alabama crewneck' + department=Men is far more useful than the 'alumni' query. Seller color words cut both ways: the FOTL elephant-A patch was listed 'off white' and reads light ash heather in the close-up. | 2026-10-01: all channels swept (eBay 6 queries, Etsy x2, Poshmark x3, Mercari x2, Depop, Grailed, AlabamaVTG 559 products, FB shipping via Chrome, web index); zero blocked. Fast path that worked: from one ebay.com tab, same-origin fetch() each search URL and DOMParser the HTML - six queries in one call - with the seen ids stashed in localStorage (survives navigation, unlike window.*). Poshmark search pages fetch the same way. Etsy search via fetch only returns ~12 cards; navigate instead. Title-regex traps: /t-?shirt/ matches 'sweaTSHIRT', /champ/ matches 'Champion', and \\bs\\b matches the s in \"90's\"/\"Men's\" - each silently dropped most of the list. This run logged every title-screened id (not just opened ones) so the unseen pile should stop regrowing. | 2026-10-05: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one tab, Etsy x3 (one DataDome blank fixed by homepage re-warm), Poshmark x3 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 598 products, FB shipping via Chrome, web index x2); zero blocked. Poshmark gotcha: every listing page contains the literal boilerplate 'Not For Sale' - liveness must be read from the JSON-LD availability field, never from innerText/banner regex; a sloppy regex marked three live cards SOLD this run before the availability check corrected it. Tultex XL reference-layout cousin dropped $41 to $29 on Poshmark. Etsy second search in a row returned a blank body (DataDome) - re-warm via homepage and use a fresh query string. | 2026-10-08: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one in-app tab, Etsy x3 by navigation, Poshmark x3 via fetch, Mercari x2 in-app, Depop + Grailed via Chrome, AlabamaVTG 599 products via curl, FB shipping radius=805 + radius=161 via Chrome, web index x2); zero blocked. Gotchas: (a) the in-app javascript_tool result is DOUBLE-encoded JSON when large (a JSON string containing JSON) and gets written to a tool-results file with a trailing \"(captured at origin ...)\" line - strip it before json.loads; (b) the Chrome extension javascript_tool truncates output around 600 chars - return ids only, in halves, and filter against the seen list inside the page; (c) localStorage is per-origin, so a seen-set stashed on ebay.com is invisible on etsy.com - re-inject per site; (d) curl to ebay.com/itm returns an Error Page even with a browser UA - liveness must go through a browser tab; (e) Etsy il_794xN image variants do not always exist, il_570xN always does; (f) AlabamaVTG products.json carries the available flag, the single-product .json does not. Four new gray cousins carded: Russell seal-in-A XL (eBay), Hanes Beefy elephant-A XL (Mercari), laurel-crest L and charcoal elephant-A XL (Poshmark). Dead this run: ash full-color seal XL (eBay 377279857609) and the AlabamaVTG Gear charcoal M/L. | 2026-10-12: all channels swept (eBay 6 queries via same-origin fetch from in-app tab, Etsy x3 by navigation, Poshmark x4 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 710 products via curl, FB shipping radius=805 via Chrome, web index x2); zero blocked. Gotchas: (a) the first in-app tab hung on ebay.com and every javascript_tool call timed out even for location.href - closing it and opening a fresh tab fixed it; (b) Promise.all of six eBay search fetches exceeds the 45s tool timeout if awaited - kick it off in setTimeout, write to localStorage, read back in a second call; (c) Poshmark search-card <img> src is lazy and empty in DOMParser output - pull og:image from each listing page via fetch instead; (d) a removed Poshmark listing returns the homepage title with an \"availability\":\"available\" string from unrelated page JSON - navigate and read \"no longer available\" rather than trusting a fetch regex; (e) chrome-extension localStorage on facebook.com came back null between calls - inline the seen list instead. | 2026-10-15: eBay (6 queries via same-origin fetch+DOMParser from one in-app tab, 163 unseen ids), Etsy x3 by navigation, Poshmark x4 via fetch (106 unseen), Mercari x2 in-app, Depop (card alt text), Grailed, AlabamaVTG products.json via curl (now 330 products, down from 710 - catalog purged), web index x2. BLOCKED: Facebook - the claude-in-chrome extension reported not connected on two tries, so FB was not swept and the Birmingham Champion L is unverified. Gotchas: (a) the in-app pane reports innerWidth/innerHeight 0 from JS - size image grids in fixed px, never from the viewport; (b) Mercari thumbnail src is /photos/<id>_1.jpg - do not rewrite the suffix, it 404s; (c) Grailed listing pages give price, size and description from innerText after ~2s and the gallery <img> srcs are usable at /c_limit,w_800/; (d) a Poshmark fetch that returns the homepage og:title means the listing was removed (confirmed by navigation: 'no longer available'). Two liked-print cousins carded (charcoal Delta L on Poshmark $25, gray Russell L on Grailed $45) plus a gray Jerzees-by-Russell 42-44 USA plain-arch L on eBay $35 as a right-blank cousin. Dead: Galt Sand elephant-A back gray L (eBay + Poshmark) and the Lee Sport elephant-A XL. | 2026-10-19: all channels swept, zero blocked - Facebook back (claude-in-chrome connected, profile signed in; FB javascript_tool href extraction worked this time, so ids came straight from a[href*='/marketplace/item/'] with the seen list inlined). eBay 6 queries (574 ids, 140 unseen) via same-origin fetch+DOMParser in setTimeout -> localStorage, read back after 20s. Poshmark 4 queries x (Men, all) via fetch (111 unseen). Etsy x3 by navigation; Mercari x2 in-app; Depop via same-origin fetch of /products/<slug>/ for og:image + meta description (size/price only on the rendered page - screenshot it); Grailed; AlabamaVTG products.json via curl (491 products, logged all 457 unseen ids this run so the pile stops regrowing). Gotchas: (a) the in-app pane is ~800px wide - image grids wider than ~6x128px get cut off on the right; (b) the eBay J&M crest cousin 257778070671 went OutOfStock and reappeared as relist 257802791600 at the same price - a cousin 'dying' can be a relist, search the title before moving it to sold; (c) Depop search sort=newlyListed is ignored in the URL (redirects to relevance) - nearly all 24 results were unseen anyway. | 2026-10-22: all channels except Facebook swept (Chrome extension not connected on three tries). New fast path for getting big extractor output into Python: the in-app javascript_tool saves any result over the token limit to a tool-results file, so return JSON.stringify(data)+'#PAD#'+'x'.repeat(180000) and parse the file (outer JSON string, strip the '(captured at origin' trailer, split on #PAD#) - no need to inline the seen list into the page. A localhost CORS server does NOT work: ebay.com's CSP blocks fetch to 127.0.0.1. Dead this run: the Depop Lee Sport seal+ribbon L (eBay copy 960077349003 still live). Grailed Russell elephant-A L 89585629 dropped $45->$40; Etsy laurel XL 4461167693 back to $72. | 2026-10-29: Etsy search returned a bare 429 on the first try even after a homepage warm-up; a second homepage visit then the search (without order=date_desc) worked. Depop P10.jpg thumbs are tiny - swap to P0.jpg (1280px) for eyeballing. eBay item specifics are readable from a same-origin fetch via DOMParser '.ux-labels-values' (brand/size/color) - quicker than navigating. | 2026-11-02: Poshmark search tiles are now .tiles_container__tile--redesign with data-et-prop-listing_id on the anchor and lazy <source srcset> images (most null until scrolled) - pull og:image per listing via same-origin fetch of /listing/x-<id> instead. Mercari same-origin fetch of /search returns no item anchors (client-rendered) - navigate each query. ebaydesc.com description fetch is blocked from the ebay.com tab. | 2026-11-05: fetch('https://drewhoover.com/bama-alumni-grail/data/seen.json') works cross-origin from every marketplace tab, so dedupe in-page instead of pasting ids. eBay answers an 1889-byte stub when same-origin fetches come too fast; space them ~2s and retry, and keep each javascript_tool call under 45s. Poshmark /listing/x-<id> resolves any listing without the slug and a 404 there means gone. | 2026-11-09: AlabamaVTG products.json via curl now answers 429 \"local_rate_limited\"; the same fetch from any in-app browser tab (cross-origin) returns 200 - use the browser. A large in-page innerHTML image injected into the eBay tab sometimes never paints (s-l800 variant may not exist); curl the s-l500/s-l1600 image to scratchpad and Read it instead. | 2026-11-12: the PAD trick works inside browser_batch too - several javascript_tool dumps in one batch land in one tool-results file; each item's text is a truncated outer JSON string, so wrap the pre-#PAD# slice in quotes and json.loads it twice. Mercari item pages: price is [data-testid=ItemPrice], size/condition in [data-testid=ItemInfo]; a dead item serves HTTP 410 'Not Available'. Mercari full-size photos curl fine with a browser UA at /photos/<id>_N.jpg?width=1280. Etsy search cards expose no title text to innerText - eyeball the thumbs. | 2026-11-16: eBay item-specifics selector .ux-labels-values now returns nothing from DOMParser; read [data-testid=x-about-this-item] dl / .ux-layout-section-evo__col text instead (gives Size/Color/Brand). Etsy homepage answers 403 on first hit but the search navigation right after works. Grailed listing innerText puts the main price only in the rendered buy box - the first '$' match in innerText can be a Similar Listings price; screenshot to confirm. Poshmark 'Size: Various' + NWT + new seller = reproduction of a vintage print, not vintage. | 2026-11-19: a Mercari item that served 410 'Not Available' one run can come back on_sale later (m13404548397) - re-check dead Mercari cards via same-origin fetch of /us/item/<id>/ and the \"status\":\"on_sale\" string before leaving them in the sold tier. Etsy homepage 403 then a ~4s wait then the search navigation works; the in-app computer scroll action fails after navigation without a fresh screenshot, so scroll with window.scrollTo inside javascript_tool. Grailed liveness: same-origin fetch of /listings/<id> exposes \"sold\":false and schema.org InStock, but the price still needs the rendered buy box. | 2026-11-23: claude-in-chrome reconnected, FB Marketplace swept again (signed in; in-page fetch to drewhoover.com is blocked by FB CSP - dedupe locally). Mercari search tiles: the JS output guard blocks results containing image URLs with query strings - return ids/titles only, or render the grid in-page and screenshot. eBay item-page liveness: the regex on DOMParser body text false-positives as ENDED (script text); use [data-testid=d-statusmessage] text plus presence of [data-testid=x-bin-action]. eBay starts answering 403 after ~40 fetches in a run - do the card re-verify before the second search pass. AlabamaVTG products.json is now 576 items. | 2026-11-26: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; profile location is New Haven CT so only the radius=805 shipping pass runs). Etsy listing pages DO answer a same-origin fetch from an etsy.com tab (/listing/<id>): og:image, price and JSON-LD availability (LimitedAvailability = live, OutOfStock = sold) in one call - no need to navigate per listing. FB search grids are virtualized: ids collected after scrolling differ from the ones in the DOM after scrollTo(0,0), so collect ids while scrolled and screen the grid by 0.6-scale screenshots. Homefield /products/<handle>.js via curl returns a non-JSON challenge - fetch it from a browser tab. A single response that mixes a Bash call with an in-app browser_batch can get the batch bounced by the permission classifier; reissue it alone. | 2026-11-30: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; shipping radius=805 only). FB anchors expose innerText (price + title) to javascript_tool, so unseen ids can be title-screened in-page: scroll in 600px steps collecting {id: innerText} into a window map, then return only the unseen ones in 9-item slices to stay under the ~600-char output cap. An open Messenger chat popup covers the lower-right tiles in FB screenshots - rely on the title map for those. Mercari full-size images load in an injected grid from https://u-mercari-images.mercdn.net/photos/<id>_1.jpg?width=400. Several seen.json live-cousin verdicts were stale against the dossier (sold weeks ago) - the dossier SETS array, not seen.json, is the list of cards to re-verify."
+  "notes": "Facebook Marketplace unblocked 2026-08-30 when Drew signed the Chrome profile into Facebook. FB relevance collapses under sortBy=creation_time_descend — use default (suggested) sort, and sweep local pickup separately from shipping. | 2026-08-31: FB image srcs are unreadable from JS (blocked) — screenshot the results grid instead. Etsy/eBay/Depop/Grailed/Poshmark grids are best eyeballed by injecting a labeled <img> grid into a live marketplace tab (file:// previews render as static snapshots and never load images). | 2026-09-03: Mercari DID render in the in-app Claude Browser this run (item titles live in the card <img alt>, not the anchor text) — the 'real Chrome only' note is no longer absolute. Facebook was the only blocked channel. Verify eBay liveness with the JSON-LD schema.org availability string, NOT innerText phrase matching — eBay's inline scripts contain both 'This listing has ended' and 'Buy It Now' on every page and produce false positives either way. | 2026-09-07: Mercari, Depop, Grailed, Poshmark and Etsy all rendered fine in the in-app Claude Browser; only Facebook was blocked (extension offline). Image-grid eyeballing must render at scrollY 0 in ONE viewport - the in-app pane does not paint below the fold and returns blank screenshots, and computer{action:'zoom'} region-cropping is not supported there, so magnify by rendering a single <img> oversized inside an overflow:hidden div instead. Search-result thumbnails desaturate: etsy:4538672718 read gray in the grid and is maroon at full size. eBay liveness via a cross-origin fetch of the item page + regex on the JSON-LD availability string works and is cheap - seven ids in one call. | 2026-09-10: eBay, Etsy, Poshmark, Mercari, Depop, Grailed and the AlabamaVTG products.json sweep all rendered in the in-app Claude Browser; only Facebook was blocked. Two gotchas re-confirmed: (a) an injected extractor function does NOT survive navigation, so inline the whole extractor in every javascript_tool call rather than stashing it on window; (b) Etsy listing pages cannot be read by cross-origin fetch (returns an ~800-byte stub) - navigate to the listing to check liveness, while eBay JSON-LD availability via cross-origin fetch works fine and checked five ids in one call. eBay 318838769762 went OutOfStock three days after listing, so the correct blank at ~$18 sells inside a week: sweep newest-first more often than twice weekly. | 2026-09-14: FACEBOOK UNBLOCKED for the first time since Aug 30 - the claude-in-chrome extension reported one connected local browser and the Chrome profile was still signed in to Facebook, so shipping (radius=805) and local-pickup (radius=161) both swept clean. Two FB gotchas: (a) a /marketplace/search URL without an explicit radius silently collapses to the profile's home city within 60 mi and returns 'No listings found' even for queries that have hits - always pass radius; (b) the empty-state copy keeps saying 'within 60 miles' even after the radius filter visibly updates, so trust the filter rail, not the message. Also: an Etsy search URL with &order=date_desc can return a hard zero for a query that returns 64 results without it - drop the sort before concluding a term is dead. All ten channels rendered in the in-app Claude Browser except Facebook, which needs real Chrome. | 2026-09-17: eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG and Facebook (both shipping radius=805 and local pickup radius=161) all swept - zero blocked channels for the second run running. Three gotchas worth keeping: (a) a cross-origin fetch of an eBay item page only works from a tab whose origin IS ebay.com - the same call from a grailed.com tab throws on every id, so navigate to an eBay page before batch-checking liveness; (b) Depop search thumbnails come back as blurry lazy-load placeholders and the P0.jpg full-size variant 404s, so judge Depop off the card alt text (it states color and gender) or open the listing, never off the grid image; (c) the in-app pane needs ~3-4s after injecting an image grid before the screenshot has pixels in it - screenshotting immediately returns labels on white. | 2026-09-21: eBay/Etsy/Poshmark/Mercari/Depop/Grailed/AlabamaVTG all rendered in the in-app Claude Browser. Facebook is signed in and sweepable for SHIPPING, but the account's Marketplace location is set to Hamden CT - the /marketplace/birmingham/ slug resolves to Birmingham UK and /marketplace/tuscaloosa/ silently falls back to Hamden, so the Alabama LOCAL-PICKUP sweep is not reachable by URL. Changing it means editing the account's location setting, which this run did not do. FB search-grid JS extraction returns {} (blocked) - use find{query} to get a ref and click through for ids, and read tiles off a full-resolution screenshot, not a 0.6 scale one. eBay liveness via cross-origin fetch only works from an ebay.com origin tab; curl is blocked outright. | 2026-09-24: all channels swept (eBay, Etsy, Poshmark, Mercari, Depop, Grailed, AlabamaVTG, FB shipping via Chrome, web index); zero blocked. eBay _ipg=120 pulls ~500 unseen older ids across six queries because previous runs only logged opened listings - filter by title regex (gray/seal/russell/jerzees, drop tees/hoodies/2XL) before eyeballing. Homefield's product .js endpoint (/products/<handle>.js) answers cross-origin and gives per-variant availability in one call. FB 'vintage alabama alumni sweatshirt' returned zero with shipping radius 805; the broader 'vintage alabama sweatshirt' is the useful FB query. | 2026-09-28: all channels swept (eBay 6 queries incl. 'russell alabama sweatshirt', Etsy x2, Poshmark x2, Mercari x2, Depop, Grailed, AlabamaVTG 557 products, FB shipping via Chrome, web index); zero blocked. Poshmark search-card images lazy-load blank and JSON-LD isn't present on listing HTML via fetch — use og:image from a same-origin fetch of each listing instead. Poshmark 'vintage alabama crewneck' + department=Men is far more useful than the 'alumni' query. Seller color words cut both ways: the FOTL elephant-A patch was listed 'off white' and reads light ash heather in the close-up. | 2026-10-01: all channels swept (eBay 6 queries, Etsy x2, Poshmark x3, Mercari x2, Depop, Grailed, AlabamaVTG 559 products, FB shipping via Chrome, web index); zero blocked. Fast path that worked: from one ebay.com tab, same-origin fetch() each search URL and DOMParser the HTML - six queries in one call - with the seen ids stashed in localStorage (survives navigation, unlike window.*). Poshmark search pages fetch the same way. Etsy search via fetch only returns ~12 cards; navigate instead. Title-regex traps: /t-?shirt/ matches 'sweaTSHIRT', /champ/ matches 'Champion', and \\bs\\b matches the s in \"90's\"/\"Men's\" - each silently dropped most of the list. This run logged every title-screened id (not just opened ones) so the unseen pile should stop regrowing. | 2026-10-05: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one tab, Etsy x3 (one DataDome blank fixed by homepage re-warm), Poshmark x3 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 598 products, FB shipping via Chrome, web index x2); zero blocked. Poshmark gotcha: every listing page contains the literal boilerplate 'Not For Sale' - liveness must be read from the JSON-LD availability field, never from innerText/banner regex; a sloppy regex marked three live cards SOLD this run before the availability check corrected it. Tultex XL reference-layout cousin dropped $41 to $29 on Poshmark. Etsy second search in a row returned a blank body (DataDome) - re-warm via homepage and use a fresh query string. | 2026-10-08: all channels swept (eBay 6 queries via same-origin fetch+DOMParser from one in-app tab, Etsy x3 by navigation, Poshmark x3 via fetch, Mercari x2 in-app, Depop + Grailed via Chrome, AlabamaVTG 599 products via curl, FB shipping radius=805 + radius=161 via Chrome, web index x2); zero blocked. Gotchas: (a) the in-app javascript_tool result is DOUBLE-encoded JSON when large (a JSON string containing JSON) and gets written to a tool-results file with a trailing \"(captured at origin ...)\" line - strip it before json.loads; (b) the Chrome extension javascript_tool truncates output around 600 chars - return ids only, in halves, and filter against the seen list inside the page; (c) localStorage is per-origin, so a seen-set stashed on ebay.com is invisible on etsy.com - re-inject per site; (d) curl to ebay.com/itm returns an Error Page even with a browser UA - liveness must go through a browser tab; (e) Etsy il_794xN image variants do not always exist, il_570xN always does; (f) AlabamaVTG products.json carries the available flag, the single-product .json does not. Four new gray cousins carded: Russell seal-in-A XL (eBay), Hanes Beefy elephant-A XL (Mercari), laurel-crest L and charcoal elephant-A XL (Poshmark). Dead this run: ash full-color seal XL (eBay 377279857609) and the AlabamaVTG Gear charcoal M/L. | 2026-10-12: all channels swept (eBay 6 queries via same-origin fetch from in-app tab, Etsy x3 by navigation, Poshmark x4 via fetch, Mercari x2 in-app, Depop, Grailed, AlabamaVTG 710 products via curl, FB shipping radius=805 via Chrome, web index x2); zero blocked. Gotchas: (a) the first in-app tab hung on ebay.com and every javascript_tool call timed out even for location.href - closing it and opening a fresh tab fixed it; (b) Promise.all of six eBay search fetches exceeds the 45s tool timeout if awaited - kick it off in setTimeout, write to localStorage, read back in a second call; (c) Poshmark search-card <img> src is lazy and empty in DOMParser output - pull og:image from each listing page via fetch instead; (d) a removed Poshmark listing returns the homepage title with an \"availability\":\"available\" string from unrelated page JSON - navigate and read \"no longer available\" rather than trusting a fetch regex; (e) chrome-extension localStorage on facebook.com came back null between calls - inline the seen list instead. | 2026-10-15: eBay (6 queries via same-origin fetch+DOMParser from one in-app tab, 163 unseen ids), Etsy x3 by navigation, Poshmark x4 via fetch (106 unseen), Mercari x2 in-app, Depop (card alt text), Grailed, AlabamaVTG products.json via curl (now 330 products, down from 710 - catalog purged), web index x2. BLOCKED: Facebook - the claude-in-chrome extension reported not connected on two tries, so FB was not swept and the Birmingham Champion L is unverified. Gotchas: (a) the in-app pane reports innerWidth/innerHeight 0 from JS - size image grids in fixed px, never from the viewport; (b) Mercari thumbnail src is /photos/<id>_1.jpg - do not rewrite the suffix, it 404s; (c) Grailed listing pages give price, size and description from innerText after ~2s and the gallery <img> srcs are usable at /c_limit,w_800/; (d) a Poshmark fetch that returns the homepage og:title means the listing was removed (confirmed by navigation: 'no longer available'). Two liked-print cousins carded (charcoal Delta L on Poshmark $25, gray Russell L on Grailed $45) plus a gray Jerzees-by-Russell 42-44 USA plain-arch L on eBay $35 as a right-blank cousin. Dead: Galt Sand elephant-A back gray L (eBay + Poshmark) and the Lee Sport elephant-A XL. | 2026-10-19: all channels swept, zero blocked - Facebook back (claude-in-chrome connected, profile signed in; FB javascript_tool href extraction worked this time, so ids came straight from a[href*='/marketplace/item/'] with the seen list inlined). eBay 6 queries (574 ids, 140 unseen) via same-origin fetch+DOMParser in setTimeout -> localStorage, read back after 20s. Poshmark 4 queries x (Men, all) via fetch (111 unseen). Etsy x3 by navigation; Mercari x2 in-app; Depop via same-origin fetch of /products/<slug>/ for og:image + meta description (size/price only on the rendered page - screenshot it); Grailed; AlabamaVTG products.json via curl (491 products, logged all 457 unseen ids this run so the pile stops regrowing). Gotchas: (a) the in-app pane is ~800px wide - image grids wider than ~6x128px get cut off on the right; (b) the eBay J&M crest cousin 257778070671 went OutOfStock and reappeared as relist 257802791600 at the same price - a cousin 'dying' can be a relist, search the title before moving it to sold; (c) Depop search sort=newlyListed is ignored in the URL (redirects to relevance) - nearly all 24 results were unseen anyway. | 2026-10-22: all channels except Facebook swept (Chrome extension not connected on three tries). New fast path for getting big extractor output into Python: the in-app javascript_tool saves any result over the token limit to a tool-results file, so return JSON.stringify(data)+'#PAD#'+'x'.repeat(180000) and parse the file (outer JSON string, strip the '(captured at origin' trailer, split on #PAD#) - no need to inline the seen list into the page. A localhost CORS server does NOT work: ebay.com's CSP blocks fetch to 127.0.0.1. Dead this run: the Depop Lee Sport seal+ribbon L (eBay copy 960077349003 still live). Grailed Russell elephant-A L 89585629 dropped $45->$40; Etsy laurel XL 4461167693 back to $72. | 2026-10-29: Etsy search returned a bare 429 on the first try even after a homepage warm-up; a second homepage visit then the search (without order=date_desc) worked. Depop P10.jpg thumbs are tiny - swap to P0.jpg (1280px) for eyeballing. eBay item specifics are readable from a same-origin fetch via DOMParser '.ux-labels-values' (brand/size/color) - quicker than navigating. | 2026-11-02: Poshmark search tiles are now .tiles_container__tile--redesign with data-et-prop-listing_id on the anchor and lazy <source srcset> images (most null until scrolled) - pull og:image per listing via same-origin fetch of /listing/x-<id> instead. Mercari same-origin fetch of /search returns no item anchors (client-rendered) - navigate each query. ebaydesc.com description fetch is blocked from the ebay.com tab. | 2026-11-05: fetch('https://drewhoover.com/bama-alumni-grail/data/seen.json') works cross-origin from every marketplace tab, so dedupe in-page instead of pasting ids. eBay answers an 1889-byte stub when same-origin fetches come too fast; space them ~2s and retry, and keep each javascript_tool call under 45s. Poshmark /listing/x-<id> resolves any listing without the slug and a 404 there means gone. | 2026-11-09: AlabamaVTG products.json via curl now answers 429 \"local_rate_limited\"; the same fetch from any in-app browser tab (cross-origin) returns 200 - use the browser. A large in-page innerHTML image injected into the eBay tab sometimes never paints (s-l800 variant may not exist); curl the s-l500/s-l1600 image to scratchpad and Read it instead. | 2026-11-12: the PAD trick works inside browser_batch too - several javascript_tool dumps in one batch land in one tool-results file; each item's text is a truncated outer JSON string, so wrap the pre-#PAD# slice in quotes and json.loads it twice. Mercari item pages: price is [data-testid=ItemPrice], size/condition in [data-testid=ItemInfo]; a dead item serves HTTP 410 'Not Available'. Mercari full-size photos curl fine with a browser UA at /photos/<id>_N.jpg?width=1280. Etsy search cards expose no title text to innerText - eyeball the thumbs. | 2026-11-16: eBay item-specifics selector .ux-labels-values now returns nothing from DOMParser; read [data-testid=x-about-this-item] dl / .ux-layout-section-evo__col text instead (gives Size/Color/Brand). Etsy homepage answers 403 on first hit but the search navigation right after works. Grailed listing innerText puts the main price only in the rendered buy box - the first '$' match in innerText can be a Similar Listings price; screenshot to confirm. Poshmark 'Size: Various' + NWT + new seller = reproduction of a vintage print, not vintage. | 2026-11-19: a Mercari item that served 410 'Not Available' one run can come back on_sale later (m13404548397) - re-check dead Mercari cards via same-origin fetch of /us/item/<id>/ and the \"status\":\"on_sale\" string before leaving them in the sold tier. Etsy homepage 403 then a ~4s wait then the search navigation works; the in-app computer scroll action fails after navigation without a fresh screenshot, so scroll with window.scrollTo inside javascript_tool. Grailed liveness: same-origin fetch of /listings/<id> exposes \"sold\":false and schema.org InStock, but the price still needs the rendered buy box. | 2026-11-23: claude-in-chrome reconnected, FB Marketplace swept again (signed in; in-page fetch to drewhoover.com is blocked by FB CSP - dedupe locally). Mercari search tiles: the JS output guard blocks results containing image URLs with query strings - return ids/titles only, or render the grid in-page and screenshot. eBay item-page liveness: the regex on DOMParser body text false-positives as ENDED (script text); use [data-testid=d-statusmessage] text plus presence of [data-testid=x-bin-action]. eBay starts answering 403 after ~40 fetches in a run - do the card re-verify before the second search pass. AlabamaVTG products.json is now 576 items. | 2026-11-26: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; profile location is New Haven CT so only the radius=805 shipping pass runs). Etsy listing pages DO answer a same-origin fetch from an etsy.com tab (/listing/<id>): og:image, price and JSON-LD availability (LimitedAvailability = live, OutOfStock = sold) in one call - no need to navigate per listing. FB search grids are virtualized: ids collected after scrolling differ from the ones in the DOM after scrollTo(0,0), so collect ids while scrolled and screen the grid by 0.6-scale screenshots. Homefield /products/<handle>.js via curl returns a non-JSON challenge - fetch it from a browser tab. A single response that mixes a Bash call with an in-app browser_batch can get the batch bounced by the permission classifier; reissue it alone. | 2026-11-30: all channels swept, zero blocked (claude-in-chrome connected, FB signed in; shipping radius=805 only). FB anchors expose innerText (price + title) to javascript_tool, so unseen ids can be title-screened in-page: scroll in 600px steps collecting {id: innerText} into a window map, then return only the unseen ones in 9-item slices to stay under the ~600-char output cap. An open Messenger chat popup covers the lower-right tiles in FB screenshots - rely on the title map for those. Mercari full-size images load in an injected grid from https://u-mercari-images.mercdn.net/photos/<id>_1.jpg?width=400. Several seen.json live-cousin verdicts were stale against the dossier (sold weeks ago) - the dossier SETS array, not seen.json, is the list of cards to re-verify. | 2026-12-03: Etsy hard-blocked the in-app Claude Browser (DataDome 'Access temporarily restricted' page on homepage and search, twice) - claude-in-chrome worked first try. In Chrome, a single javascript_tool call that scrolls + fetches ~25 Etsy listings times out at 45s and freezes the call; read Etsy card titles from the search tiles' img alt ('May include: ...' AI descriptions, which name the color) instead of fetching each listing. Etsy listing JSON-LD availability is quoted as \"availability\":\"https:\\/\\/schema.org\\/...\" with escaped slashes - match /\"availability\":\"([^\"]+)\"/. AlabamaVTG products.json now returns 287 items (was 576). FB: window state is lost on navigation, so paste the seen fb id list into each search-page call."
  },
  "seen": [
   {
@@ -43219,6 +43219,2226 @@
    "title": "sweep marker",
    "verdict": "sweep-marker",
    "why": "2026-11-30: eBay 7q via same-origin fetch (127 unseen; 24 grid-eyeballed, 1 opened), Etsy 3q by navigation (27 unseen, 4 grid), Poshmark 4q x2 dept via fetch (62 unseen, 12 grid), Mercari 2q in-app (17 unseen, 6 enlarged), Depop 1q (11 unseen, all red/black by alt text), Grailed 1q (5 unseen, 1 opened), AlabamaVTG products.json 487 (81 unseen, no available gray L/XL crew in family), Facebook 2 shipping queries radius=805 via claude-in-chrome (25+27 unseen, 2 opened), web index 2q (0 new). FB local-pickup Alabama sweep not run (profile location New Haven CT). 0 exact, 0 new cousins. Dead: eBay raglan elephant-A L 366833084543 (ended Nov 29), eBay FOTL laurel elephant-A XL 860143149683 (sold Nov 28), eBay Russell seal-in-A XL 237113377325 (sold Nov 26), Poshmark striped arch-seal XL (removed), Poshmark Delta charcoal L (sold), Mercari Hanes Beefy XL m13404548397 (410 again). Price move: eBay Lee Sport L 960077349003 $34.99->$31.49. Other 16 eBay cards, 4 Etsy, 3 Poshmark, 3 Mercari, 2 Grailed (liveness only, price not re-read), AlabamaVTG Jerzees L ($50), Homefield (S-4XL in stock $68) and FB Champion L ($35) re-verified live."
+  },
+  {
+   "id": "ebay:860191591471",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377690781944",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840183214212",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860193867614",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198825022163",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:960261502312",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:188953169543",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:168901152031",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287114918905",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860198234409",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:366855636507",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:114729243750",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198509909970",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:366540461162",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377692881757",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227641696224",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:257882877571",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227623967275",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198840984803",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:820224582724",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377697864469",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:117316361174",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840167819624",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237174306506",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:127896487906",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287597451907",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:407397560531",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147702912507",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:407406475135",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377693102672",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920207812752",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:257883702134",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:366341655244",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:122809000162",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147066245768",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227315841894",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800632904845",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:880166942331",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920202708214",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:128231302286",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:900142642031",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336927499875",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287775850027",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800995698856",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147710978554",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:206742789323",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800995035651",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840185748628",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:168899915102",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920208079109",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:128228250502",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:327487699832",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:206739957300",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377693712313",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840182736402",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800989744244",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287772100694",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:960261521397",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:820419970060",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:940135664841",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800987496849",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287770649690",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:880166454785",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198836184053",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:900135142968",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:880165763693",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840179295594",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237217731193",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:366849770718",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:880174151021",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:178175570936",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147087122623",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:236053178803",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:306680389702",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227588836461",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:177760725984",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:188640320843",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:168501058241",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:135232586167",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:136201255922",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800981287764",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:357828927367",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:188859740595",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336927608615",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:307316386796",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:407406554601",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198841101059",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:257882804134",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800994589602",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860197737204",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287774442876",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336925995726",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800992731404",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800992000432",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336925439196",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860195498914",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198838801739",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287772034900",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:206739384067",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:820421925395",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:407402103837",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336924620601",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:267859554103",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:257879824341",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377690625331",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237218066319",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237218060267",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920201831342",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800956403386",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:307312597584",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227627819649",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800956403389",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227627819650",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147701102383",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147699506471",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:267129112118",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227627819639",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:198840188266",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227635778081",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:117544509376",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:960269003575",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:366840407506",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:137971298832",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237169584175",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287666989522",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287765538729",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:257828427329",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336923870321",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840094859966",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:389271231977",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:124516843491",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:147706133725",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:366826204655",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:900138282158",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:178073907245",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237170173565",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800974701579",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:396708802289",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287770915379",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860198652712",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:960258962663",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336926598616",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:307311102711",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:307312250165",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:880166219205",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:287368568070",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860195065896",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920206717809",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:960259504886",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:336886917801",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227503383821",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840185254399",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:377697044141",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:960196147835",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:940132534374",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:307314341088",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920097084349",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:920150773468",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227642154987",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800982162652",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:860191277177",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:237052044356",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:800982688813",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:407205955489",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:840170772852",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:326855878492",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:327482781066",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:227408888695",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:257832284652",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:128226404826",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:880165608245",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:327445115921",
+   "title": "eBay newest-first sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title + thumbnail grid (7 queries): red/white/black, modern, tees, other schools, or gray without seal/ALUMNI family print"
+  },
+  {
+   "id": "ebay:206739904549",
+   "title": "upnextvintage ash raglan outline ALABAMA + CRIMSON TIDE ribbon + seal, XL (RELIST)",
+   "verdict": "cousin",
+   "why": "2026-12-03: opened + eyeballed: identical photos to dossier card 206668591863, which the seller ended Dec 1 \"error in listing\"; same shirt relisted at $49.99 OBO. Card now points here."
+  },
+  {
+   "id": "ebay:840185089394",
+   "title": "MV Sport ash crew, ALABAMA over elephant in a rose/holly wreath, L, $49 OBO (Fate Finds)",
+   "verdict": "off-target",
+   "why": "2026-12-03: opened: gray L made in USA but the device is a standing elephant in a floral wreath - no seal, no block A, no ALUMNI; not in the print family"
+  },
+  {
+   "id": "ebay:116578285034",
+   "title": "Jones & Mitchell Alabama t-shirt XL (web index)",
+   "verdict": "off-target",
+   "why": "2026-12-03: t-shirt"
+  },
+  {
+   "id": "poshmark:6b0fa7c9014ea332586fe98b",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f779bc1c79ec554754c8e",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0df6bba1bf207afe0158d2",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0db9bf7058267fbd5305b6",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1138ed0953f38479f74d5e",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1139086228a053b4c2a94b",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f1753ce5b0a61ae7b1a16",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b10e034d47f7e7b0c0292e7",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f27aa0b34bb08f89c90a9",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b10de587625b1c5049350c4",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1052045551aa8d0558e37b",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b106c463cc117fb198b54e7",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0fb3aeb75e9f6b448aacfc",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1138e16e0f3a02c2d7c355",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e004b3559d5caf418a7d8",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0de58918ac60bae38bc7fd",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0a2dcee625d2a18db85597",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f01de4adcb33260795444",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1025a20b34bbafa4c2efcc",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f0d15292f7dafdb54f6fe",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e84459fd4b91bc69a627f",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0b12dc7049a1ce30fbfd70",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b04ea3424cc8776d67a902e",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e0e0828951fc09b61c538",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0d9d1a7e297b24c9ba628a",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0893a397098829ecd5045c",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b103c4e05ce57d5208f7824",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b10c6f2b94eb8eb8074c1f8",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b05d28cb55223a157c24dfb",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b106b2e31f0f63e815a1b0f",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f659aa1bf20725c100856",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0ef4785551aaee8916947d",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b09f1dac1073639add3ed9d",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b104eb41ae1adba78262deb",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e0eed7049a1fb98bef95f",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b110346aa5c233bf954fe4e",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b10f8eed95f1d4a341b344b",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b108de428951faabb89e0cb",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1089bc32f93407a82fa1ff",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1071b4c10736467a9f3d7f",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1052b16bb7d6e61dcd904d",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b104d1072e624954f2c6dd9",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f5783d47f7e52ec725481",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f0c6aead45fe0a37f6b43",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0efbca7b0e80f38c894e94",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e3aec7b1a82d7982ce919",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e23a430122a3eb39c68f6",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e2030c10736a5ba6e5640",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0dff6d106eebc5ded3c0ff",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0e02838f9d3ef81094f030",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0ddea2f086edc06a1ab537",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0ddadda81f936c29f7d5eb",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0dda22ce5b0af07edb281b",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0dd8159bca6174a2cadab3",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0d97031179acc3529392ff",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1157149f3194e153fd6554",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0efbe9eeedbe83edc88e14",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b069280d0e9338fb87b131b",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f2c9e3ae6c154ee737d91",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b114ae3da3eeba8cbae35f7",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b10e09a9d7e08c9ba88b149",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f0e938f9d3e11b516a7a9",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b1172374765b05cb5c55d09",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f1eec88963f6e8b16d550",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0f60613dfc00ce19ab1523",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b069c1217a3c4a8af6f11d1",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0c9d0470333f913bc01f37",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0d96c8ab650b6ef5e1e906",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b08bc62c9ddec5de853a001",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0bc5928d409c064cb53f2a",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b0ca89fe912b3a64321c917",
+   "title": "Poshmark sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by title (4 queries x Men/Women, newest); grays grid-eyeballed (Tultex XXL-script L, 1992 champs, Bucketlist modern arch) - none in the seal/ALUMNI family"
+  },
+  {
+   "id": "poshmark:6b11061f68414745a750206f",
+   "title": "80s Big Al gray crew L, $60 (cornerstorenore)",
+   "verdict": "off-target",
+   "why": "2026-12-03: opened: cartoon Big Al in a sweater with pennant in front of a block A, CRIMSON TIDE scroll - not the elephant-through-the-A device; 21.5in pit runs small"
+  },
+  {
+   "id": "poshmark:6b0dd8d16b7a0ed3c7cf36cb",
+   "title": "Gray crew, elephant charging through crimson block A + CRIMSON TIDE ribbon, L, Made in USA, $150 (sweethome515)",
+   "verdict": "cousin",
+   "why": "2026-12-03: opened + eyeballed: heather gray, L, elephant-A family variant (no ALABAMA wording); card added, ranked low on price"
+  },
+  {
+   "id": "mercari:m34457016392",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m38905611049",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m85318156641",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m12353390473",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m22952881734",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m37610895570",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m24447775999",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m48052490844",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m29579967052",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "mercari:m64860692011",
+   "title": "Mercari sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text; m24447775999/m22952881734/m64860692011 enlarged - cream/white, no seal"
+  },
+  {
+   "id": "depop:thuiftedtreadz-champion-alabama-crimson-tide-alumni-d69d",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:jojhjo12era-white-alabama-alumni-crewneck-pullover-7fd8",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:tigeless_tees_vtg-y2k-alabama-university-red-sweatshirt-68f7",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:slbfraqier-vintage-90s-alabama-am-university-d84f",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:yourdadncloset7-red-crewneck-sweatshirt-red-alabama-ee9b",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:danagally-red-oak-alabama-football-crewneck-01b4",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:acibooke-bucket-list-alabama-gray-c8ba",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:koddjeg-alabama-million-dollar-band-2010-fd0a",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:ti9fanysmith8001-pressbox-womens-s-alabama-state-6a7c",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:dnlhr-vintage-red-alabama-crewneck-sweatshirt-4c47",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:yepinbaek-brand-new-red-alabama-crimson-bc33",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:mygya-comfort-colors-alpha-delta-pi-96e0",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:iamriggsabnqr-vintage-90s-nike-alabama-center-e400",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:iamriggsabser-vintage-90s-alabama-crimson-tide-a30b",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:aaruyy-red-alabama-crimson-tide-hoodie-ec19",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "depop:kaleywoberts-alabama-crimson-tide-red-hoodie-680f",
+   "title": "Depop sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by slug/alt; a30b and Champion alumni enlarged - both red"
+  },
+  {
+   "id": "grailed:114231229",
+   "title": "Grailed sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: Nike / modern / black - not in family"
+  },
+  {
+   "id": "grailed:114126197",
+   "title": "Grailed sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: Nike / modern / black - not in family"
+  },
+  {
+   "id": "grailed:114206017",
+   "title": "Grailed sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: Nike / modern / black - not in family"
+  },
+  {
+   "id": "grailed:111127100",
+   "title": "Grailed sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: Nike / modern / black - not in family"
+  },
+  {
+   "id": "grailed:94801171",
+   "title": "Grailed sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: Nike / modern / black - not in family"
+  },
+  {
+   "id": "grailed:114067151",
+   "title": "Grailed sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: Nike / modern / black - not in family"
+  },
+  {
+   "id": "etsy:4628524036",
+   "title": "Faded crimson crew, straight ALABAMA over seal in laurel + CRIMSON TIDE ribbon, $36.62",
+   "verdict": "off-target",
+   "why": "2026-12-03: COLOR GATE: closest new layout of the run (straight ALABAMA, seal, ribbon) but faded crimson/raspberry - documentation comp only, never a candidate"
+  },
+  {
+   "id": "etsy:1490855992",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4563143417",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4589947605",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4611075360",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4624997008",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:1884106148",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:1205875335",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:1086266672",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:779213276",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:1308490251",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4621229688",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4576103324",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4613462901",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4618485715",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4623618895",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4560599938",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4606941635",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4591364856",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4611054495",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4592251275",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4602050768",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4608663712",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4553613592",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4627074277",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4556096342",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4625799945",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4553993555",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "etsy:4596365369",
+   "title": "Etsy sweep result",
+   "verdict": "off-target",
+   "why": "2026-12-03: screened by alt text / og:title in Chrome (Etsy 403s the in-app browser this run): red, other schools, non-apparel; light-gray ones were Danish/duck/Florida prints"
+  },
+  {
+   "id": "fb:1915780362915701",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1675646697674018",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:40075153055465713",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2493569864501347",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1144501751503799",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1142320398495577",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1818312165986509",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1675427950591759",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1367785581997066",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1003590415509375",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:4798842057053909",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1177731954915364",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1375270157827138",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1148338491119976",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1747203449685366",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1092233136673029",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2057544758286469",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2873055409740940",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1091839670307773",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1113473824846397",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2448719772318368",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1189485083547172",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2692198257926911",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1077600855037822",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1935193524308107",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2908567196320779",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1187294083951918",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1665247488627858",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1838487697509756",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1637716257851706",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:4315772918713707",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1137084849011751",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1749720923339223",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1782410990221418",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2414406069363415",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1118903577724670",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1458532059154959",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:29094256666833942",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1642719713801361",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1436096328510882",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1189482060253696",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1659728592322119",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:4582333975417986",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1823818991994942",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2139236340282327",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1607679951050557",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1474831443993343",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1185161437378633",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1448499037313314",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1836881410889829",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2401007060665657",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:1773859537400417",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:3579802445521476",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:4456682967916581",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:858928730303242",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2314882905735944",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:29819083737704016",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:2371617356923280",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:3127150414295288",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "fb:3140404212966730",
+   "title": "FB shipping-search result",
+   "verdict": "off-target",
+   "why": "2026-12-03: title-screened in-page (2 shipping queries, radius=805); Champion Alabama Alumni (red, S), Step Ahead hoodie (red), elephant Gildan (white, made-to-order), vintage crew L (green) opened - none gray in family"
+  },
+  {
+   "id": "sweep-2026-12-03",
+   "title": "sweep marker",
+   "verdict": "sweep-marker",
+   "why": "2026-12-03: eBay 7q via same-origin fetch (146 unseen by card, ~180 by id; 16 grid + 3 enlarged, 2 opened), Etsy 2q via claude-in-chrome (in-app browser got a hard DataDome 403 'Access temporarily restricted' even after homepage warm-up; 37 unseen), Poshmark 4q x2 dept via fetch (~78 unseen, 5 grid, 2 opened), Mercari 2q in-app (10 unseen, 3 enlarged), Depop 1q (16 unseen, 2 enlarged), Grailed 1q (6 unseen), AlabamaVTG products.json (287 items, 0 unseen), Facebook 2 shipping queries radius=805 via claude-in-chrome (61+17 unseen, 4 opened), web index 2q (1 unseen eBay, a tee). 0 exact, 1 new cousin (Poshmark charging-elephant-A gray L $150). Dead: eBay Russell charcoal UNIVERSITY OF seal L 880114384641 (sold Nov 30; Posh copy OutOfStock), eBay ash laurel-crest L 840084596007 (ended Dec 2). Relist: upnextvintage 206668591863 -> 206739904549. Price moves: Etsy BlixVintage 4604581311 $52.70->$58.90; eBay 20/20 copy 318701256331 $37.49->$34.99; eBay Champion RW copy 800603615566 reads $55. Mercari m13404548397 still 410. All other cards re-verified live."
   }
  ]
 }
